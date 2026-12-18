@@ -77,6 +77,7 @@ MeXtream Visor/
 ├── 01_mextream_roku/     (canal Roku: BrightScript / SceneGraph)
 ├── 03_Documentacion/     (constitución y especificaciones por módulo)
 ├── AGENTS.md             (manual técnico del monorepo)
+├── BOARD.md              (tablero operativo SDD)
 ├── INFO.md               (mapa del proyecto)
 ├── README.md             (esta presentación)
 ├── LICENSE               (licencia GNU GPLv3)

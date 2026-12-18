@@ -9,7 +9,7 @@
 - **Identificador (`<id>`):** `M0`
 - **Inicio:** `2026-12-18`
 - **Fase SDD:** `Inicialización`
-- **En turno:** `devops (corrección: versionar BOARD de la raíz y retirar puntero)`
+- **En turno:** `ninguno (inicialización cerrada)`
 - **Siguiente compuerta humana:** Constitución pendiente; el usuario avisará cuando la haya revisado. No avanzar a Plan.
 
 ## 3. Semáforo de Entregables (`M0`)
@@ -32,12 +32,12 @@
 ## 5. Bitácora Reciente (máx. 8 entradas)
 - `[2026-12-18] [INIT]:` Tablero SDD inicializado con `M0`.
 - `[2026-12-18] [ENTREGA]:` Arquitecta entregó `AGENTS.md` e `INFO.md` alineados a la estructura real.
-- `[2026-12-18] [ENTREGA]:` DevOps entregó repo, README, `LICENSE` GPLv3 y `.gitignore`.
 - `[2026-12-18] [AUTH]:` Usuario autorizó borrar los cuatro `.git` internos de `01_*`.
 - `[2026-12-18] [DEC]:` Repo GitHub pasa a público: canal de descargas y actualizaciones.
 - `[2026-12-18] [MOVE]:` Tablero movido a la raíz, junto a `AGENTS.md` y `README.md`.
 - `[2026-12-18] [REPO]:` Repo público; commit `ef4d6b6`; ramas `dev/*` creadas.
-- `[2026-12-18] [FIX]:` Corrección en curso: versionar `BOARD.md` de la raíz y retirar puntero.
+- `[2026-12-18] [FIX]:` Commit `85dacbd`: tablero de la raíz versionado y puntero retirado.
+- `[2026-12-18] [VER]:` Referencias limpias en `AGENTS.md` e `INFO.md`; tablero activo en la raíz.
 
 ## 6. Historial de Unidades Cerradas
 | Unidad (`<id>`) | Inicio | Cierre | Resultado | Entregable final |
