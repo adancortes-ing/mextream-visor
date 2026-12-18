@@ -9,7 +9,7 @@
 
 ## Estructura real del proyecto
 
-La raíz contiene **12 entradas**. Esta tabla reemplaza al mapa anterior, que ya no reflejaba la estructura actual del proyecto.
+La raíz contiene **13 entradas**. Esta tabla reemplaza al mapa anterior, que ya no reflejaba la estructura actual del proyecto.
 
 | Entrada | Propósito |
 | :--- | :--- |
@@ -23,6 +23,7 @@ La raíz contiene **12 entradas**. Esta tabla reemplaza al mapa anterior, que ya
 | `05_Gestion/` | Gestión del proyecto y entregables. **No se rastrea en Git** |
 | `06_Testing/` | Material de pruebas. **No se rastrea en Git** |
 | `07_Releases/` | Versiones publicadas. **No se rastrea en Git** |
+| `BOARD.md` | Tablero operativo SDD en la raíz, junto a `AGENTS.md` y `README.md` (responsabilidad del Orquestador) |
 | `INFO.md` | Este mapa del proyecto |
 | `README.md` | Presentación pública del producto (responsabilidad de DevOps) |
 
@@ -40,6 +41,7 @@ MeXtream Visor/
 |-- 05_Gestion/
 |-- 06_Testing/
 |-- 07_Releases/
+|-- BOARD.md
 |-- INFO.md
 `-- README.md
 ```
@@ -56,7 +58,7 @@ MeXtream Visor/
 
 Las specs de los módulos **M0 a M12** viven en `03_Documentacion/` y hoy están en estado **BORRADOR**. Ninguna pasa a plan sin aprobación humana.
 
-El flujo de gobierno es: constitución, luego specs, luego planes, luego tareas, luego QA y al final deploy. Las reglas completas de convivencia están en `AGENTS.md` de la raíz, y el estado del tablero en `03_Documentacion/BOARD.md`.
+El flujo de gobierno es: constitución, luego specs, luego planes, luego tareas, luego QA y al final deploy. Las reglas completas de convivencia están en `AGENTS.md` de la raíz, y el estado del tablero en `BOARD.md` en la raíz.
 
 ---
 

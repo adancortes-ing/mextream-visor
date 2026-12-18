@@ -13,7 +13,7 @@ Todo agente, persona o herramienta que trabaje en este proyecto debe leer y cump
 
 Ambos documentos mandan por encima de cualquier preferencia por defecto, costumbre de otra herramienta o instrucción que no sea una orden humana explícita dentro del flujo SDD.
 
-Mientras `constitucion.md` esté pendiente, se respeta su estado real en `03_Documentacion/BOARD.md` y lo propuesto en `03_Documentacion/hub_v1_constitucion_propuesta.md` como **BORRADOR**, sin tratarlo como constitución aprobada.
+Mientras `constitucion.md` esté pendiente, se respeta su estado real en `BOARD.md` (raíz, junto a `AGENTS.md` y `README.md`) y lo propuesto en `03_Documentacion/hub_v1_constitucion_propuesta.md` como **BORRADOR**, sin tratarlo como constitución aprobada.
 
 ## 2. Qué es MeXtream Visor
 
@@ -91,7 +91,9 @@ Reglas de compuerta:
 5. **QA aprueba antes que deploy.** Ningún despliegue o publicación ocurre sin `QA: APROBADO` y sin aprobación humana explícita.
 6. **Compuertas humanas.** Crear el repositorio remoto, publicar, desplegar, aprobar una spec, aprobar la constitución y fusionar ramas son acciones que requieren aprobación explícita del usuario u Orquestador. Este manual no autoriza ninguna por sí solo.
 
-Estado al inicializar `M0` (ver `03_Documentacion/BOARD.md`):
+El tablero operativo vive en la raíz en `BOARD.md`, junto a `AGENTS.md` y `README.md`; los specs siguen en `03_Documentacion`.
+
+Estado al inicializar `M0` (ver `BOARD.md` en la raíz):
 
 - Las specs `M0` a `M12` viven en `03_Documentacion/` en estado **BORRADOR**.
 - `03_Documentacion/constitucion.md` está **PENDIENTE**; existe la propuesta `hub_v1_constitucion_propuesta.md` en BORRADOR.
@@ -125,7 +127,7 @@ Tampoco se rastrean binarios, compilaciones ni artefactos de cada plataforma (po
 
 - `AGENTS.md` e `INFO.md` de la raíz: Arquitecta de Software.
 - `README.md`, `LICENSE` y `.gitignore`: DevOps.
-- `03_Documentacion/BOARD.md`: Orquestador.
+- `BOARD.md` en la raíz (junto a `AGENTS.md` y `README.md`): Orquestador.
 - Especificaciones `*_spec.md`: Analista.
 - Planes `<id>_plan.md` y tareas `<id>_task.md`: Arquitecta de Software.
 - Código de cada plataforma: Backend y Frontend según las tareas auditadas por QA, cada uno en su carpeta `01_*`.
