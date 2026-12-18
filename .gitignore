@@ -1,0 +1,178 @@
+# ============================================================================
+# MeXtream Visor - .gitignore
+# Gobierno de archivos del monorepo (M0):
+# solo se rastrea codigo fuente y documentos de texto (01_* y 03_Documentacion),
+# mas los archivos de texto de la raiz. Ningun binario, compilacion, base de
+# datos, log, cache o paquete entra a Git.
+# ============================================================================
+
+# ---- Carpetas omitidas por completo (no se rastrean) ----
+02_Diseno/
+04_Recursos/
+05_Gestion/
+06_Testing/
+07_Releases/
+
+# ---- Windows (01_mextream_windows) ----
+bin/
+obj/
+packages/
+artifacts/
+publish/
+publishOutput/
+.vs/
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.winmd
+*.msi
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.cab
+*.nupkg
+*.snupkg
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.pubxml
+*.publishsettings
+
+# ---- Hub (01_mextream_hub) ----
+# Bases de datos y respaldos
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db3
+pgdata/
+data/postgres/
+data/pg/
+# Logs
+*.log
+logs/
+*.pid
+*.seed
+# Entornos virtuales y caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.cache/
+node_modules/
+dist/
+build/
+*.tmp
+*.temp
+*.bak
+# Secretos y credenciales (nunca se versionan)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials.json
+keystore.properties
+
+# ---- Android (01_mextream_android) ----
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+*.prof
+*.profmeta
+build/
+.gradle/
+.externalNativeBuild/
+.cxx/
+captures/
+local.properties
+*.keystore
+*.jks
+
+# ---- Roku (01_mextream_roku) ----
+*.zip
+*.pkg
+out/
+build/
+packages/
+*.roku
+
+# ---- Binarios, medios y archivos pesados (cualquier plataforma) ----
+*.iso
+*.img
+*.dmg
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.bz2
+*.xz
+*.zip
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wmv
+*.flv
+*.webm
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.ico
+*.psd
+*.ai
+*.sketch
+*.fig
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.eot
+
+# ---- Sistema operativo y editores ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+*.iml
+.idea/
+
+# ---- Regla final: nunca ignorar el codigo fuente dentro de 01_* ----
+# Los patrones anteriores apuntan a artefactos, no a archivos de origen.
