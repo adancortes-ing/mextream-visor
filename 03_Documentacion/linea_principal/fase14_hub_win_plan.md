@@ -1,7 +1,7 @@
 # Fase 14 Hub+Windows (HW-F14) - TV en vivo en Windows
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M4-01, RF-M4-02, RF-M4-06
 
 ## 1. Decisión de arquitectura

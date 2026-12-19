@@ -21,7 +21,7 @@
 
 | Línea | Plataformas | Documentos por fase | Ramas |
 |---|---|---|---|
-| Principal | Hub (`01_mextream_hub`) + Windows (`01_mextream_windows`), acoplados en la misma fase | `faseN_hub_win_plan.md` y `faseN_hub_win_task.md` en `03_Documentacion/` | Mergean a `main` |
+| Principal | Hub (`01_mextream_hub`) + Windows (`01_mextream_windows`), acoplados en la misma fase | `faseN_hub_win_plan.md` y `faseN_hub_win_task.md` en `03_Documentacion/linea_principal/` | `dev/winhub` (Windows y Hub juntos); mergea a `main` |
 | Independiente Roku | Roku (`01_mextream_roku`) | `faseN_roku_plan.md` y `faseN_roku_task.md` en `03_Documentacion/` | Rama propia de Roku; nunca mergea a `main` |
 | Independiente Android | Android (`01_mextream_android`) | `faseN_android_plan.md` y `faseN_android_task.md` en `03_Documentacion/` | Rama propia de Android; nunca mergea a `main` |
 

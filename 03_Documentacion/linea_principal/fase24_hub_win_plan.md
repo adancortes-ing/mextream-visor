@@ -1,7 +1,7 @@
 # Fase 24 Hub+Windows (HW-F24) - Entrega Hub y Windows
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M12-01, RF-M12-02, RF-M12-06
 
 ## 1. Decisión de arquitectura

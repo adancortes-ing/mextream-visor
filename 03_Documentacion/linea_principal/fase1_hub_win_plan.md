@@ -1,7 +1,7 @@
 # Fase 1 Hub+Windows (HW-F01) - Cimientos
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas, AGENTS.md sección 5)
-- **Línea:** Principal. Hub y Windows mergean a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M0-01, RF-M0-02. Base de constitución arts. 2 y 3
 - **Prerrequisito:** HW-F00 cerrada (servidor Ubuntu Server 24 preparado, PostgreSQL y unidad `mextream-hub` listos)
 - **Dónde corre cada cosa:** el Hub, PostgreSQL y su panel corren en el servidor de la casa con **Ubuntu Server 24** como servicio `systemd`. El cliente WPF corre en **Windows 11**. Son dos sistemas operativos distintos: ningún comando del Hub de esta fase se ejecuta en Windows salvo la publicación cruzada indicada abajo
@@ -62,10 +62,10 @@ Leer `03_Documentacion/puente_tecnico.md` antes de diseñar. En esta fase no se 
 
 Resultado: el Hub arranca como servicio en Ubuntu y responde en la LAN; Windows 11 abre una ventana vacía en español y tema oscuro.
 
-- [ ] Abrir Windows 11: ventana oscura, sin un solo texto en otro idioma ni selector de idioma
-- [ ] Desde otro equipo de la casa, `GET /api/v1/health` contra el servidor Ubuntu responde `ok`
-- [ ] Reiniciar el servidor Ubuntu (el servicio vuelve solo) y el cliente Windows, y repetir sin errores
-- [ ] Confirmar que no existe ningún tema claro activable
+- [x] Abrir Windows 11: ventana oscura, sin un solo texto en otro idioma ni selector de idioma
+- [x] Desde otro equipo de la casa, `GET /api/v1/health` contra el servidor Ubuntu responde `ok`
+- [x] Reiniciar el servidor Ubuntu (el servicio vuelve solo) y el cliente Windows, y repetir sin errores
+- [x] Confirmar que no existe ningún tema claro activable
 
 ## 7. Trazabilidad
 

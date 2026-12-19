@@ -1,7 +1,7 @@
 # Fase 4 Hub+Windows (HW-F04) - Fuentes M3U y novedades
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M1-04, RF-M1-05, RF-M1-06, RF-M1-07
 
 ## 1. Decisión de arquitectura

@@ -30,7 +30,8 @@ if ! hostname -I | tr ' ' '\n' | grep -qx "${BIND_IP}"; then
     echo "[ERROR] La IP de publicacion no pertenece al servidor." >&2
     exit 1
 fi
-if ! grep -q '\${MEXTREAM_BIND_IP}:5081:5081' "${STACK_DIR}/docker-compose.yml"; then
+if ! grep -q 'network_mode: host' "${STACK_DIR}/docker-compose.yml" || \
+   ! grep -q 'ASPNETCORE_URLS: "https://\${MEXTREAM_BIND_IP}:5081"' "${STACK_DIR}/docker-compose.yml"; then
     echo "[ERROR] El compose no publica el 5081 solo en la IP LAN configurada." >&2
     exit 1
 fi

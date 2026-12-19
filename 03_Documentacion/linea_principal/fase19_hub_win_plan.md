@@ -1,7 +1,7 @@
 # Fase 19 Hub+Windows (HW-F19) - Ajustes, diagnóstico y recuperación
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M8-03, RF-M8-05, RF-M8-06
 
 ## 1. Decisión de arquitectura

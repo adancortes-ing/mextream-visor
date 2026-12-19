@@ -1,7 +1,7 @@
 # Fase 21 Hub+Windows (HW-F21) - Tareas de respaldo y exportación
 
 - **Cubre:** RF-M10-01, RF-M10-04, RF-M10-05
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: esquema de exportación sin secretos (sección 1), con cita
 
 ## Backend

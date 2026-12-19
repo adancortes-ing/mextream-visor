@@ -102,10 +102,11 @@ Estado al inicializar `M0` (ver `BOARD.md` en la raíz):
 
 ## 6. Modelo de ramas (monorepo)
 
-- **Windows y Hub:** sus ramas de desarrollo mergean a `main`.
-- **Android y Roku:** permanecen **siempre** en su propia rama de desarrollo. Nunca mergean a `main`.
-- Ninguna rama de plataforma recibe trabajo de otra plataforma.
-- Los merges a `main` requieren la compuerta humana indicada en la sección 5.
+- **Principal (`dev/winhub`):** una sola rama de trabajo para Windows y Hub juntos. Mergea a `main`.
+- **Independientes (`dev/android` y `dev/roku`):** cada plataforma permanece **siempre** en su propia rama. Nunca mergean a `main`.
+- Ninguna rama independiente recibe trabajo de otra plataforma ni de la línea principal sin su propia fase y documentos.
+- Los merges de `dev/winhub` a `main` requieren la compuerta humana indicada en la sección 5.
+- Las ramas finales del monorepo son `main`, `dev/winhub`, `dev/android` y `dev/roku`.
 
 ## 7. Regla de tracking
 

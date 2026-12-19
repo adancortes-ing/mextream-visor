@@ -1,7 +1,7 @@
 # Fase 5 Hub+Windows (HW-F05) - Normalización del catálogo
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M2-01, RF-M2-02, RF-M2-05, RF-M2-08
 
 ## 1. Decisión de arquitectura

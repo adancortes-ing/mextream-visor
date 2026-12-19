@@ -1,7 +1,7 @@
 # Fase 24 Hub+Windows (HW-F24) - Tareas de entrega
 
 - **Cubre:** RF-M12-01, RF-M12-02, RF-M12-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: verificación de firmas con claves nuevas (sección 1), con cita; instalador anterior solo lectura (sección 2)
 
 ## Backend

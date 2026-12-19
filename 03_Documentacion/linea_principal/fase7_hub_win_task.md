@@ -1,7 +1,7 @@
 # Fase 7 Hub+Windows (HW-F07) - Tareas de perfiles y PIN
 
 - **Cubre:** RF-M3-01 a RF-M3-05
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo
 
 ## Backend

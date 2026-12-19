@@ -1,7 +1,7 @@
 # Fase 9 Hub+Windows (HW-F09) - Inicio, hero y Mi espacio
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M0-04, RF-M0-05, RF-M0-06
 
 ## 1. Decisión de arquitectura

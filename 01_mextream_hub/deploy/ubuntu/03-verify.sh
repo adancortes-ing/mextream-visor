@@ -130,10 +130,9 @@ else
 fi
 
 BIND_IP="$(sed -n 's/^MEXTREAM_BIND_IP=//p' "${ENV_FILE}" 2>/dev/null | tail -n 1)"
-MAPPING="$(docker port mextream-hub 5081/tcp 2>/dev/null || true)"
-FIRST_LINE="${MAPPING%%$'\n'*}"
-MAPPED_IP="${FIRST_LINE%:*}"
-if [[ -n "${MAPPING}" && "${MAPPED_IP}" != "0.0.0.0" && "${MAPPED_IP}" != "::" && "${MAPPED_IP}" == "${BIND_IP}" ]]; then
+NET_MODE="$(docker inspect -f '{{.HostConfig.NetworkMode}}' mextream-hub 2>/dev/null || true)"
+LISTEN_ADDR="$(ss -ltnH 'sport = :5081' 2>/dev/null | awk '{print $4}' | head -n 1 || true)"
+if [[ "${NET_MODE}" == "host" && "${LISTEN_ADDR}" == "${BIND_IP}:5081" ]]; then
     ok "Puerto 5081 publicado solo en la IP LAN configurada (no en 0.0.0.0)"
 else
     bad "El puerto 5081 no esta publicado exclusivamente en la IP LAN configurada"

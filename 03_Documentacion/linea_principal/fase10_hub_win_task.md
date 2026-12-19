@@ -1,7 +1,7 @@
 # Fase 10 Hub+Windows (HW-F10) - Tareas de fichas y colecciones
 
 - **Cubre:** RF-M5-01, RF-M2-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo
 
 ## Backend

@@ -1,7 +1,7 @@
 # Fase 4 Hub+Windows (HW-F04) - Tareas de fuentes M3U y novedades
 
 - **Cubre:** RF-M1-04, RF-M1-05, RF-M1-06, RF-M1-07
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: parser M3U (sección 1), con cita
 
 ## Backend

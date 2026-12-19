@@ -1,7 +1,7 @@
 # Fase 15 Hub+Windows (HW-F15) - Tareas de búsqueda central
 
 - **Cubre:** RF-M6-01 a RF-M6-04
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Sin porteo; prohibida la reconstrucción total del índice
 
 ## Backend

@@ -1,7 +1,7 @@
 # Fase 21 Hub+Windows (HW-F21) - Respaldo, exportación y borrado
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M10-01, RF-M10-04, RF-M10-05
 
 ## 1. Decisión de arquitectura

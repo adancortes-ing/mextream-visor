@@ -1,7 +1,7 @@
 # Fase 25 Hub+Windows (HW-F25) - Actualización y mapa de fases
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M12-05 y las partes de actualización de RF-M12-01 y RF-M12-02
 
 ## 1. Decisión de arquitectura

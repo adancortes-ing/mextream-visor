@@ -1,7 +1,7 @@
 # Fase 3 Hub+Windows (HW-F03) - Fuente y primera sync
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M1-01, RF-M1-02, RF-M1-03
 
 ## 1. Decisión de arquitectura

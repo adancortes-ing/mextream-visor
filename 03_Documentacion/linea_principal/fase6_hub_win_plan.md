@@ -1,7 +1,7 @@
 # Fase 6 Hub+Windows (HW-F06) - Sagas y compatibilidad
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M2-04, RF-M2-03, RF-M2-07
 
 ## 1. Decisión de arquitectura

@@ -1,7 +1,7 @@
 # Fase 22 Hub+Windows (HW-F22) - Tareas de conversión remux
 
 - **Cubre:** RF-M11-01, RF-M11-02, RF-M11-04
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Sin porteo en esta fase
 
 ## Backend

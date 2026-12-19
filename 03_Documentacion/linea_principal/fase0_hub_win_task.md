@@ -1,7 +1,7 @@
 # Fase 0 Hub+Windows (HW-F00) - Tareas de preparación del servidor
 
 - **Cubre:** habilita RF-M12-02, RF-M9-03 y RF-M10-01 (sin RF de producto)
-- **Rama:** `main` (Hub y Windows mergean a `main`). Esta fase corre en Ubuntu Server 24, no en Windows
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`). Esta fase corre en Ubuntu Server 24, no en Windows
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Sin porteo en esta fase
 - **Prerrequisito de ejecución:** el dueño aporta IP/nombre del servidor, subred LAN y usuario SSH (ver plan, sección 8). Ningún secreto se escribe en el repositorio ni en este archivo
 

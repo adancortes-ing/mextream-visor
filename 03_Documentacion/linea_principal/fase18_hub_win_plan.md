@@ -1,7 +1,7 @@
 # Fase 18 Hub+Windows (HW-F18) - Panel del Hub
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M8-01, RF-M8-02, RF-M8-04
 
 ## 1. Decisión de arquitectura

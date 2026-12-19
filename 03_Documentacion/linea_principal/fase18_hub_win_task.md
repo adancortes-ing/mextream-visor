@@ -1,7 +1,7 @@
 # Fase 18 Hub+Windows (HW-F18) - Tareas del panel del Hub
 
 - **Cubre:** RF-M8-01, RF-M8-02, RF-M8-04
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Sin porteo
 
 ## Backend

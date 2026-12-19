@@ -1,7 +1,7 @@
 # Fase 6 Hub+Windows (HW-F06) - Tareas de sagas y compatibilidad
 
 - **Cubre:** RF-M2-04, RF-M2-03, RF-M2-07
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo obligatorio: las 274 sagas canónicas y su matcher (sección 1), con cita
 
 ## Backend

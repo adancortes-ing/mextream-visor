@@ -17,4 +17,4 @@ WORKDIR /opt/mextream/hub
 USER mextream
 EXPOSE 5081
 ENTRYPOINT ["/bin/sh", "-c"]
-CMD ["exec sleep infinity"]
+CMD ["exec dotnet /opt/mextream/hub/current/MeXtream.Hub.dll"]

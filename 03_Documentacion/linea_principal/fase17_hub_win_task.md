@@ -1,7 +1,7 @@
 # Fase 17 Hub+Windows (HW-F17) - Tareas de qué ver y similares
 
 - **Cubre:** RF-M7-02, RF-M7-05
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo: reimplementar libre
 
 ## Backend

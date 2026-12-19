@@ -1,7 +1,7 @@
 # Fase 12 Hub+Windows (HW-F12) - Tareas de progreso y siguiente episodio
 
 - **Cubre:** RF-M5-02, RF-M5-03, RF-M5-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: políticas de reproducción (sección 1), con cita
 
 ## Backend

@@ -1,7 +1,7 @@
 # Fase 7 Hub+Windows (HW-F07) - Perfiles y PIN
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M3-01, RF-M3-02, RF-M3-03, RF-M3-04, RF-M3-05
 
 ## 1. Decisión de arquitectura

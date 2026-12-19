@@ -1,7 +1,7 @@
 # Fase 19 Hub+Windows (HW-F19) - Tareas de ajustes y recuperación
 
 - **Cubre:** RF-M8-03, RF-M8-05, RF-M8-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo
 
 ## Backend

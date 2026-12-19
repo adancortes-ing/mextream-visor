@@ -1,7 +1,7 @@
 # Fase 13 Hub+Windows (HW-F13) - Guía EPG en el Hub
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M4-04, RF-M4-03, RF-M4-05
 
 ## 1. Decisión de arquitectura

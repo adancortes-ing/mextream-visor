@@ -1,7 +1,7 @@
 # Fase 13 Hub+Windows (HW-F13) - Tareas de guía EPG
 
 - **Cubre:** RF-M4-03, RF-M4-04, RF-M4-05
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: guides-v5, parser XMLTV, ranking EPG y zonas horarias (sección 1), con cita
 
 ## Backend

@@ -1,7 +1,7 @@
 # Fase 20 Hub+Windows (HW-F20) - Caché offline de Windows
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M10-02, RF-M10-03
 
 ## 1. Decisión de arquitectura

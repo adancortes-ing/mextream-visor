@@ -1,7 +1,7 @@
 # Fase 12 Hub+Windows (HW-F12) - Progreso y siguiente episodio
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M5-02, RF-M5-03, RF-M5-06
 
 ## 1. Decisión de arquitectura

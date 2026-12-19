@@ -1,7 +1,7 @@
 # Fase 17 Hub+Windows (HW-F17) - Qué ver y similares
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M7-02, RF-M7-05
 
 ## 1. Decisión de arquitectura

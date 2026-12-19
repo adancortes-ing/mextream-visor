@@ -1,0 +1,55 @@
+<UserControl x:Class="MeXtream.Windows.Views.HubStatusView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:MeXtream.Windows.Resources"
+             Focusable="False">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <Ellipse Width="9"
+                 Height="9"
+                 Margin="0,0,10,0"
+                 VerticalAlignment="Center">
+            <Ellipse.Style>
+                <Style TargetType="Ellipse">
+                    <Setter Property="Fill" Value="{StaticResource WarnBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="Connected">
+                            <Setter Property="Fill" Value="{StaticResource OkBrush}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ShowRetry}" Value="True">
+                            <Setter Property="Fill" Value="{StaticResource DangerBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Ellipse.Style>
+        </Ellipse>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Title}"
+                       Style="{StaticResource StatusBarPrimaryStyle}"
+                       ToolTip="{Binding Title}"
+                       AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Text="{Binding Message}"
+                       Style="{StaticResource StatusBarSecondaryStyle}"
+                       Margin="0,1,0,0"
+                       ToolTip="{Binding Message}" />
+        </StackPanel>
+
+        <Button Grid.Column="2"
+                Content="{x:Static res:Strings.HubRetryButton}"
+                Command="{Binding RetryCommand}"
+                Style="{StaticResource StatusBarRetryButtonStyle}"
+                Margin="10,0,0,0"
+                VerticalAlignment="Center"
+                Visibility="{Binding ShowRetry, Converter={StaticResource BoolToVisibility}}" />
+    </Grid>
+</UserControl>

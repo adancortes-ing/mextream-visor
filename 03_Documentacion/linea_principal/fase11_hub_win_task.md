@@ -1,7 +1,7 @@
 # Fase 11 Hub+Windows (HW-F11) - Tareas de reproducción directa
 
 - **Cubre:** RF-M5-04, RF-M5-05
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: envoltorio libmpv (sección 1), con cita
 
 ## Backend

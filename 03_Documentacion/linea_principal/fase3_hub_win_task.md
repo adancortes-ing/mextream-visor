@@ -1,7 +1,7 @@
 # Fase 3 Hub+Windows (HW-F03) - Tareas de fuente y sync
 
 - **Cubre:** RF-M1-01, RF-M1-02, RF-M1-03
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo autorizado: clientes Xtream, reglas de fuentes y patrón de sync (sección 1), con cita obligatoria
 
 ## Backend

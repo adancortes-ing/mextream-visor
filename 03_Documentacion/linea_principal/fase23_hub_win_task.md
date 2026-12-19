@@ -1,7 +1,7 @@
 # Fase 23 Hub+Windows (HW-F23) - Tareas de cola y espacio del remux
 
 - **Cubre:** RF-M11-03, RF-M11-05, RF-M11-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Sin porteo
 
 ## Backend

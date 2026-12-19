@@ -1,7 +1,7 @@
 # Fase 9 Hub+Windows (HW-F09) - Tareas de Inicio y Mi espacio
 
 - **Cubre:** RF-M0-04, RF-M0-05, RF-M0-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo
 
 ## Backend

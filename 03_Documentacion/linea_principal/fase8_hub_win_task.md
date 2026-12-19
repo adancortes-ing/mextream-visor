@@ -1,7 +1,7 @@
 # Fase 8 Hub+Windows (HW-F08) - Tareas de emparejamiento y red
 
 - **Cubre:** RF-M9-01 a RF-M9-04
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Sin porteo; prohibido `DpapiSecretStore`
 
 ## Backend

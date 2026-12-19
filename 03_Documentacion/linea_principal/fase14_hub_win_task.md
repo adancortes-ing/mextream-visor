@@ -1,7 +1,7 @@
 # Fase 14 Hub+Windows (HW-F14) - Tareas de TV en vivo
 
 - **Cubre:** RF-M4-01, RF-M4-02, RF-M4-06
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo
 
 ## Backend

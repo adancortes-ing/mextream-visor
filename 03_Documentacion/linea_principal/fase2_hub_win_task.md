@@ -1,7 +1,7 @@
 # Fase 2 Hub+Windows (HW-F02) - Tareas de shell y arranque
 
 - **Cubre:** RF-M0-03, RF-M0-09, RF-M0-10, RF-M0-11
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo en esta fase
 
 ## Backend

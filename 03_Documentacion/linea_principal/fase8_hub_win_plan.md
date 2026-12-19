@@ -1,7 +1,7 @@
 # Fase 8 Hub+Windows (HW-F08) - Emparejamiento y red local
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M9-01, RF-M9-02, RF-M9-03, RF-M9-04
 
 ## 1. Decisión de arquitectura

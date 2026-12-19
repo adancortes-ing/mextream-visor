@@ -1,7 +1,7 @@
 # Fase 0 Hub+Windows (HW-F00) - Preparación del servidor Ubuntu
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal. Hub y Windows mergean a `main`; el Hub corre en el servidor, no en Windows
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`; el Hub corre en el servidor, no en Windows
 - **Cubre:** sin RF de producto. Habilita RF-M12-02 (servicio en Ubuntu 24), RF-M9-03 (red local estricta) y RF-M10-01 (carpeta propia del servidor). Constitución arts. 2, 4, 5 y 10
 
 ## 1. Problema que resuelve y decisión de arquitectura

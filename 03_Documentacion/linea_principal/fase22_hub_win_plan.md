@@ -1,7 +1,7 @@
 # Fase 22 Hub+Windows (HW-F22) - Remux: conversión
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M11-01, RF-M11-02, RF-M11-04
 
 ## 1. Decisión de arquitectura

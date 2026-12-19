@@ -1,7 +1,7 @@
 # Fase 16 Hub+Windows (HW-F16) - Tareas de Inicio editorial
 
 - **Cubre:** RF-M7-01, RF-M7-03, RF-M7-04
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo
 
 ## Backend

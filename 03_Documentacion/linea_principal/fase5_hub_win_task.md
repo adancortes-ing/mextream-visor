@@ -1,7 +1,7 @@
 # Fase 5 Hub+Windows (HW-F05) - Tareas de normalización
 
 - **Cubre:** RF-M2-01, RF-M2-02, RF-M2-05, RF-M2-08
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md`. Porteo: TitleCleaner, normalizadores y GenreHygiene (sección 1), con cita
 
 ## Backend

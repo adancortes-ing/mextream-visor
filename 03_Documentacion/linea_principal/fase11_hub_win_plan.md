@@ -1,7 +1,7 @@
 # Fase 11 Hub+Windows (HW-F11) - Reproducción directa
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M5-04, RF-M5-05
 
 ## 1. Decisión de arquitectura

@@ -1,7 +1,7 @@
 # Fase 23 Hub+Windows (HW-F23) - Remux: cola y espacio
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M11-03, RF-M11-05, RF-M11-06
 
 ## 1. Decisión de arquitectura

@@ -1,7 +1,7 @@
 # Fase 25 Hub+Windows (HW-F25) - Tareas de actualización por fases
 
 - **Cubre:** RF-M12-05, RF-M12-01 (actualización), RF-M12-02 (actualización)
-- **Rama:** `main`
+- **Rama de trabajo:** `dev/winhub` (Hub y Windows juntos; mergea a `main`)
 - **Kickoff:** leer `03_Documentacion/puente_tecnico.md` (sección 2, solo lectura). Sin porteo nuevo
 
 ## Backend

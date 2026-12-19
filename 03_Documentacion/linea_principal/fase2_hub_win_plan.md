@@ -1,7 +1,7 @@
 # Fase 2 Hub+Windows (HW-F02) - Shell Windows y arranque
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M0-03, RF-M0-09, RF-M0-10, RF-M0-11
 
 ## 1. Decisión de arquitectura

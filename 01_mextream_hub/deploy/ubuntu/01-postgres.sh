@@ -55,14 +55,14 @@ fi
 TMP_ENV="$(mktemp "${STACK_DIR}/.env.XXXXXX")"
 cat >"${TMP_ENV}" <<EOF
 MEXTREAM_BIND_IP=${BIND_IP}
-MEXTREAM_DB_HOST=postgres
+MEXTREAM_DB_HOST=${BIND_IP}
 MEXTREAM_DB_PORT=5432
 MEXTREAM_DB_USER=${DB_ROLE}
 MEXTREAM_DB_PASSWORD=${DB_PASSWORD}
 MEXTREAM_DB_NAME=${DB_NAME}
 MEXTREAM_DB_TEST_NAME=${DB_TEST_NAME}
-ConnectionStrings__Mextream=Host=postgres;Port=5432;Database=${DB_NAME};Username=${DB_ROLE};Password=${DB_PASSWORD}
-ConnectionStrings__MextreamTest=Host=postgres;Port=5432;Database=${DB_TEST_NAME};Username=${DB_ROLE};Password=${DB_PASSWORD}
+ConnectionStrings__Mextream=Host=${BIND_IP};Port=5432;Database=${DB_NAME};Username=${DB_ROLE};Password=${DB_PASSWORD}
+ConnectionStrings__MextreamTest=Host=${BIND_IP};Port=5432;Database=${DB_TEST_NAME};Username=${DB_ROLE};Password=${DB_PASSWORD}
 EOF
 chown "${OWNER_USER}:${OWNER_GROUP}" "${TMP_ENV}"
 chmod 600 "${TMP_ENV}"

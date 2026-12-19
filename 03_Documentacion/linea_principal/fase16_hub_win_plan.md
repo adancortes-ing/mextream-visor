@@ -1,7 +1,7 @@
 # Fase 16 Hub+Windows (HW-F16) - Inicio editorial
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M7-01, RF-M7-03, RF-M7-04
 
 ## 1. Decisión de arquitectura

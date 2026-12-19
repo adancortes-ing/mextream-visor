@@ -1,7 +1,7 @@
 # Fase 15 Hub+Windows (HW-F15) - Búsqueda central
 
 - **Estado:** PROPUESTO (pendiente auditoría QA de tareas)
-- **Línea:** Principal, merge a `main`
+- **Línea:** Principal (`dev/winhub`: Hub y Windows juntos), mergea a `main`
 - **Cubre:** RF-M6-01, RF-M6-02, RF-M6-03, RF-M6-04
 
 ## 1. Decisión de arquitectura

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>MeXtream Visor</value>
+  </data>
+  <data name="BrandName" xml:space="preserve">
+    <value>MeXtream</value>
+  </data>
+  <data name="BrandSubName" xml:space="preserve">
+    <value>Visor</value>
+  </data>
+  <data name="TabInicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="TabPeliculas" xml:space="preserve">
+    <value>Películas</value>
+  </data>
+  <data name="TabSeries" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="TabTvEnVivo" xml:space="preserve">
+    <value>TV en vivo</value>
+  </data>
+  <data name="TabMiEspacio" xml:space="preserve">
+    <value>Mi espacio</value>
+  </data>
+  <data name="EmptyBadge" xml:space="preserve">
+    <value>Sin contenido todavía</value>
+  </data>
+  <data name="InicioHeading" xml:space="preserve">
+    <value>Tu sala está lista.</value>
+  </data>
+  <data name="InicioMessage" xml:space="preserve">
+    <value>Todavía no hay contenido para mostrar. Cuando el Hub sincronice tu fuente, las novedades y la selección del día aparecerán aquí.</value>
+  </data>
+  <data name="InicioHint" xml:space="preserve">
+    <value>Configura tu fuente desde el panel del hub para empezar.</value>
+  </data>
+  <data name="PeliculasHeading" xml:space="preserve">
+    <value>Películas</value>
+  </data>
+  <data name="PeliculasMessage" xml:space="preserve">
+    <value>Aquí verás las películas de tu catálogo, ordenadas y listas para disfrutar.</value>
+  </data>
+  <data name="PeliculasHint" xml:space="preserve">
+    <value>El catálogo aparecerá cuando el Hub termine la primera sincronización.</value>
+  </data>
+  <data name="SeriesHeading" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="SeriesMessage" xml:space="preserve">
+    <value>Aquí encontrarás tus series, con temporadas, episodios y progreso por perfil.</value>
+  </data>
+  <data name="SeriesHint" xml:space="preserve">
+    <value>El catálogo aparecerá cuando el Hub termine la primera sincronización.</value>
+  </data>
+  <data name="TvEnVivoHeading" xml:space="preserve">
+    <value>TV en vivo</value>
+  </data>
+  <data name="TvEnVivoMessage" xml:space="preserve">
+    <value>Aquí se verá la televisión en directo con la guía de programación de tu casa.</value>
+  </data>
+  <data name="TvEnVivoHint" xml:space="preserve">
+    <value>La guía aparecerá cuando el Hub sincronice tu fuente.</value>
+  </data>
+  <data name="MiEspacioHeading" xml:space="preserve">
+    <value>Mi espacio</value>
+  </data>
+  <data name="MiEspacioMessage" xml:space="preserve">
+    <value>Aquí estarán tus favoritos, tu historial y lo que guardes para después.</value>
+  </data>
+  <data name="MiEspacioHint" xml:space="preserve">
+    <value>Tu actividad aparecerá cuando empieces a usar MeXtream Visor.</value>
+  </data>
+  <data name="HubCheckingTitle" xml:space="preserve">
+    <value>Comprobando conexión con el Hub…</value>
+  </data>
+  <data name="HubCheckingDetail" xml:space="preserve">
+    <value>Leyendo el estado del servicio.</value>
+  </data>
+  <data name="HubConnectedTitle" xml:space="preserve">
+    <value>Hub conectado</value>
+  </data>
+  <data name="HubConnectedDetail" xml:space="preserve">
+    <value>Certificado verificado</value>
+  </data>
+  <data name="HubUnavailableTitle" xml:space="preserve">
+    <value>No se pudo conectar con el Hub</value>
+  </data>
+  <data name="HubUnavailableAction" xml:space="preserve">
+    <value>Comprueba que el Hub esté encendido.</value>
+  </data>
+  <data name="HubCertificateTitle" xml:space="preserve">
+    <value>El certificado del Hub no coincide</value>
+  </data>
+  <data name="HubCertificateAction" xml:space="preserve">
+    <value>Verifica que el Hub sea el equipo de tu casa.</value>
+  </data>
+  <data name="HubResponseTitle" xml:space="preserve">
+    <value>El Hub respondió de forma inesperada</value>
+  </data>
+  <data name="HubResponseAction" xml:space="preserve">
+    <value>Espera un momento y vuelve a intentarlo.</value>
+  </data>
+  <data name="HubNotConfiguredTitle" xml:space="preserve">
+    <value>Falta la dirección del Hub</value>
+  </data>
+  <data name="HubNotConfiguredAction" xml:space="preserve">
+    <value>Configura la dirección del Hub.</value>
+  </data>
+  <data name="HubRetryButton" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="StatusVersionFormat" xml:space="preserve">
+    <value>MeXtream Visor v{0}</value>
+  </data>
+  <data name="StatusCredits" xml:space="preserve">
+    <value>Developed by: Adán Cortés | Corlogic Copyright ©2026</value>
+  </data>
+</root>
