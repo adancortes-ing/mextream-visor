@@ -1,0 +1,41 @@
+services:
+  hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mextream-hub:runtime-10
+    container_name: mextream-hub
+    restart: unless-stopped
+    user: "10001:10001"
+    env_file:
+      - .env
+    environment:
+      TZ: UTC
+    ports:
+      # Solo la IP de la LAN del servidor, nunca 0.0.0.0. El valor vive en el .env del stack.
+      - "${MEXTREAM_BIND_IP}:5081:5081"
+    volumes:
+      - ./hub:/opt/mextream/hub
+      - ./data:/var/lib/mextream
+      - ./tls:/etc/mextream/tls:ro
+    networks:
+      - mextream_internal
+      - postgres_net
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "dotnet --list-runtimes | grep -q 'Microsoft.AspNetCore.App 10.'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+networks:
+  mextream_internal:
+    name: mextream_internal
+  postgres_net:
+    external: true
+    name: postgres_default
