@@ -8,12 +8,12 @@
 
 Todo agente, persona o herramienta que trabaje en este proyecto debe leer y cumplir, antes de ejecutar cualquier tarea:
 
-1. `03_Documentacion/constitucion.md`, cuando exista como documento vigente.
+1. `03_Documentacion/constitucion.md`.
 2. Este archivo `AGENTS.md` de la raíz.
 
 Ambos documentos mandan por encima de cualquier preferencia por defecto, costumbre de otra herramienta o instrucción que no sea una orden humana explícita dentro del flujo SDD.
 
-Mientras `constitucion.md` esté pendiente, se respeta su estado real en `BOARD.md` (raíz, junto a `AGENTS.md` y `README.md`) y lo propuesto en `03_Documentacion/hub_v1_constitucion_propuesta.md` como **BORRADOR**, sin tratarlo como constitución aprobada.
+La constitución vigente está **APROBADA** por el dueño del producto el 2026-12-18 y manda junto con este manual, sin condiciones.
 
 ## 2. Qué es MeXtream Visor
 
@@ -56,7 +56,7 @@ MeXtream Visor/
 ├── 01_mextream_roku/        (código fuente Roku)
 ├── 01_mextream_windows/     (código fuente Windows)
 ├── 02_Diseno/
-├── 03_Documentacion/        (constitución pendiente y specs M0 a M12)
+├── 03_Documentacion/        (constitución vigente aprobada y specs M0 a M12)
 ├── 04_Recursos/
 ├── 05_Gestion/
 ├── 06_Testing/
@@ -67,7 +67,7 @@ MeXtream Visor/
 
 Total: 12 entradas en la raíz.
 
-Las carpetas `01_*` son los contenedores de código por plataforma. En esta etapa de inicialización no se asume que contengan una solución, proyecto o paquete ya construible: cada plan de módulo fijará los archivos exactos a crear antes de escribir código.
+Las carpetas `01_*` son los contenedores de código por plataforma. En esta etapa de inicialización no se asume que contengan una solución, proyecto o paquete ya construible: cada plan por fases fijará los archivos exactos a crear antes de escribir código.
 
 ## 5. Gobierno SDD y compuertas humanas
 
@@ -84,20 +84,21 @@ flowchart LR
 
 Reglas de compuerta:
 
-1. **Constitución primero.** Ninguna spec se aprueba contra una constitución que no exista o esté en borrador sin autorización expresa.
+1. **Constitución primero.** La constitución ya existe y está aprobada; manda sobre specs, planes, tareas y código. Cualquier cambio de un principio exige decisión explícita del dueño del producto.
 2. **Spec aprobada antes que plan.** Si una spec está en `BORRADOR` o contiene ítems `[NECESITA ACLARACIÓN]`, ningún agente pasa a generar su plan. Debe detenerse e informar.
 3. **Plan antes que tareas.** Cada unidad `<id>` sigue `03_Documentacion/<id>_spec.md`, luego `03_Documentacion/<id>_plan.md` y después `03_Documentacion/<id>_task.md`.
 4. **QA audita las tareas antes de programar.** Si QA devuelve observaciones sobre `<id>_task.md`, se corrigen las tareas sin tocar código fuente.
 5. **QA aprueba antes que deploy.** Ningún despliegue o publicación ocurre sin `QA: APROBADO` y sin aprobación humana explícita.
-6. **Compuertas humanas.** Crear el repositorio remoto, publicar, desplegar, aprobar una spec, aprobar la constitución y fusionar ramas son acciones que requieren aprobación explícita del usuario u Orquestador. Este manual no autoriza ninguna por sí solo.
+6. **Compuertas humanas.** Crear el repositorio remoto, publicar, desplegar, aprobar una spec, cambiar un principio de la constitución y fusionar ramas son acciones que requieren aprobación explícita del usuario u Orquestador. Este manual no autoriza ninguna por sí solo.
+
+**Vocabulario de gobierno:** **módulo** es la unidad de especificación (`M0`–`M12`), lo que se trabaja en cada spec; **fase** es la etapa de implementación que la Arquitecta agrupa en su plan y tareas, y puede cubrir uno o varios módulos, o partes de ellos. Las versiones por plataforma avanzan por fases y el mapa maestro registra por fase los módulos incluidos.
 
 El tablero operativo vive en la raíz en `BOARD.md`, junto a `AGENTS.md` y `README.md`; los specs siguen en `03_Documentacion`.
 
 Estado al inicializar `M0` (ver `BOARD.md` en la raíz):
 
-- Las specs `M0` a `M12` viven en `03_Documentacion/` en estado **BORRADOR**.
-- `03_Documentacion/constitucion.md` está **PENDIENTE**; existe la propuesta `hub_v1_constitucion_propuesta.md` en BORRADOR.
-- La siguiente compuerta humana es aprobar la constitución y la spec del módulo activo antes de pasar a Plan.
+- Las specs `M0` a `M12` viven en `03_Documentacion/` en estado **APROBADAS**, validadas por QA (2026-12-18).
+- La siguiente compuerta humana es aprobar la spec `m0_identidad_shell_spec.md` antes de pasar a Plan.
 
 ## 6. Modelo de ramas (monorepo)
 
@@ -136,7 +137,7 @@ Ningún agente edita el entregable de otro sin que el usuario u Orquestador lo a
 
 ## 9. Comandos estándar
 
-Esta etapa de inicialización no fija comandos globales, porque las carpetas `01_*` aún no contienen proyectos construibles verificados. Cuando el plan de un módulo cree el primer proyecto de una plataforma, ese plan deberá fijar en su propio documento:
+Esta etapa de inicialización no fija comandos globales, porque las carpetas `01_*` aún no contienen proyectos construibles verificados. Cuando el plan por fases cree el primer proyecto de una plataforma, ese plan deberá fijar en su propio documento:
 
 - El comando exacto de instalación de dependencias.
 - El comando exacto de compilación o empaquetado.
@@ -152,6 +153,7 @@ Hasta que un plan fije esos comandos, ningún agente debe inventar un comando gl
 - **Idioma en código e interfaz:** español en textos visibles; el contenido del proveedor no se traduce.
 - **Errores:** toda pantalla o servicio explica la causa y la acción posible; nada de estados vacíos sin explicación.
 - **Secretos:** ninguna credencial del proveedor, clave ni secreto entra a un archivo del repositorio ni a los clientes.
+- **Reutilización del proyecto anterior:** el puente técnico (`03_Documentacion/puente_tecnico.md`) regula toda reutilización del código de ViuStream Pro; solo se porta lo listado en su sección 1, toda pieza portada lleva cita de origen en el código y en su tarea, y sin esa cita no se copia código.
 
 ---
 

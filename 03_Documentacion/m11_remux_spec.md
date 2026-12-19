@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M11 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (conversión), Roku/Android (solicitantes), Windows (disparo manual) |
 | Herencia | Conversación del hub (`hub_v1_spec.md` RFH-08/09/10) |
 
@@ -71,6 +71,10 @@ puede dar.
   los originales intactos y permite reintentar.
 - `EL SISTEMA` comparte una misma conversión entre todos los solicitantes del mismo título
   (sin duplicar trabajo).
+- `EL SISTEMA` (hub) sirve el archivo convertido directamente al cliente solicitante,
+  únicamente dentro de la red local (excepción acotada del art. 4 de la constitución,
+  decisión del dueño 2026-12-18): para un título convertido, la URL jugable que entrega el
+  hub (RF-M5-05) apunta a ese archivo del hub, no al proveedor.
 
 **Hecho cuando:**
 - Cancelar la espera no cancela la conversión; regresar luego encuentra el título listo.
@@ -81,7 +85,8 @@ puede dar.
 
 - `EL SISTEMA` (escritorio) ofrece "Convertir para TV" en la ficha de una entrada, que la
   encola con la misma prioridad que una bajo demanda.
-- `EL SISTEMA` (panel) permite encolar conversiones y muestra la cola con avance y resultado.
+- `EL SISTEMA` (panel) permite encolar conversiones por título o por saga, además del botón
+  del escritorio (decisión del dueño 2026-12-18), y muestra la cola con avance y resultado.
 - `EL SISTEMA` convierte **un título a la vez por defecto** (configurable en el panel),
   en orden de solicitud.
 - `EL SISTEMA` no reinicia una conversión ya vigente; si el resultado existe y sirve, la
@@ -110,9 +115,12 @@ puede dar.
 ### RF-M11-05 — Espacio de conversiones
 
 - `EL SISTEMA` guarda los resultados en una zona propia del servidor con cota de **50 GB por
-  defecto**, configurable en el panel.
+  defecto**, configurable en el panel entre **15 y 80 GB**; la cota nunca admite "sin
+  límite" (decisión del dueño 2026-12-18).
 - `CUANDO` la zona alcanza su cota, `EL SISTEMA` libera espacio eliminando primero los
-  títulos con más tiempo sin reproducirse.
+  títulos con más tiempo sin reproducirse; entre los nunca reproducidos manda la fecha de
+  conversión (se elimina primero el convertido más antiguo; decisión del dueño
+  2026-12-18).
 - `EL SISTEMA` nunca elimina catálogo, datos del proveedor ni datos de usuario al liberar
   espacio.
 - `CUANDO` se libera el espacio de un título, `EL SISTEMA` lo desmarca como convertido y
@@ -144,13 +152,13 @@ puede dar.
 |---|---|
 | Remux bajo demanda con espera cancelable y app navegable | **Aceptada** |
 | "Convertir para TV" desde la ficha del escritorio | **Aceptada** |
-| Cota de 50 GB por defecto (configurable) | **Aceptada** (ajuste del usuario desde 100) |
+| Cota de 50 GB por defecto (configurable) | **Aceptada** (ajuste del usuario desde 100); rango fijo 15–80 GB y sin "sin límite", decisión del dueño 2026-12-18 |
 | Disparo bajo demanda desde Roku y Android | **Aceptada** |
 | Una conversión a la vez por defecto (configurable) | **Aceptada** |
 | SRT se conservan; PGS/ASS se omiten | **Aceptada** (valor por defecto) |
 | Transcodificación de video en tiempo real | **Descartada por diseño** (no viable con el hardware; no se promete) |
 | Conversión masiva anticipada de todo el catálogo | **Descartada**: desperdicia espacio y CPU |
-| El hub sirve el stream convertido en vivo (sin archivo) | **Descartado**: se convierte a archivo y se sirve como resultado |
+| El hub sirve el stream convertido en vivo (sin archivo) | **Descartado**: se convierte a archivo y se sirve como resultado; el archivo convertido se sirve desde el hub solo dentro de la red local (decisión del dueño 2026-12-18, excepción acotada del art. 4) |
 
 ---
 
@@ -181,6 +189,7 @@ puede dar.
 | E-M11-10 | Cancelación de la espera y cierre de la app | La conversión sigue; el título queda listo para la próxima visita. |
 | E-M11-11 | Configuración de paralelismo a 1 durante cola activa | Se aplica a partir de la siguiente conversión; la en curso no se interrumpe. |
 | E-M11-12 | Título convertido reproducido por Windows | Es válido también: cualquier cliente compatible con MP4/HLS lo usa. |
+| E-M11-13 | El proveedor actualiza el archivo de una entrada ya convertida (mismo identificador, contenido nuevo) | En la siguiente sync la conversión se marca obsoleta y se agenda reconversión; el resultado anterior sigue servible hasta que la reconversión concluye y actualiza la marca (RF-M11-01). |
 
 ---
 
@@ -196,10 +205,16 @@ puede dar.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿El panel también dispara conversiones manuales por título o saga
-   (propuesto: sí, además del botón del escritorio)?
-2. `[NECESITA ACLARACIÓN]` ¿La cota configurable admite "sin límite" (propuesto: no; siempre
-   hay cota para proteger el disco)?
+1. **Cerrada — Decisión del dueño (2026-12-18)**: el panel también dispara conversiones por
+   título o saga, además del botón del escritorio (RF-M11-03).
+2. **Cerrada — Decisión del dueño (2026-12-18)**: la cota nunca admite "sin límite"; el
+   mínimo permitido es 15 GB, el máximo 80 GB y el defecto 50 GB (RF-M11-05).
+3. **Cerrada — Decisión del dueño (2026-12-18)**: el archivo convertido se sirve desde el
+   hub, únicamente dentro de la red local (RF-M11-02; excepción acotada del art. 4 de la
+   constitución, que queda enmendado).
+4. **Cerradas — Alineamiento de reauditoría (2026-12-18)**: en la limpieza por cota, los
+   nunca reproducidos se ordenan por fecha de conversión (RF-M11-05) y la actualización
+   del archivo fuente reagenda la reconversión (E-M11-13).
 
 ---
 
@@ -208,10 +223,10 @@ puede dar.
 | Tema | Decisión |
 |---|---|
 | Regla de diseño | Remux, no transcode; el video nunca se recomprime |
-| Disparo | Bajo demanda (Roku y Android), manual ("Convertir para TV", escritorio) y cola |
+| Disparo | Bajo demanda (Roku y Android), manual ("Convertir para TV", escritorio) y desde el panel por título o saga; cola compartida |
 | Espera | Cancelable sin cancelar la conversión; app navegable; título listo al terminar |
 | Contenido | Copia de pistas + conversión de audio si hace falta (DTS); SRT sí, PGS/ASS omitidos |
-| Espacio | 50 GB por defecto, configurable; limpieza LRU de lo menos visto |
+| Espacio | 50 GB por defecto, configurable entre 15 y 80 GB, nunca "sin límite"; limpieza LRU de lo menos visto |
 | Paralelismo | Una conversión a la vez por defecto, configurable |
 | Marcas | La compatibilidad (M2) se actualiza al concluir; no disponible si el video no da |
 | Integridad | Originales intactos siempre; interrupciones seguras; dañado se re-convierte |

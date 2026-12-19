@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M3 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (dueño de perfiles, PIN y reglas), Windows (gestión), Roku/Android (solo selección) |
 | Herencia | Reglas del MVP y del borrador `hub_v1_spec.md` |
 
@@ -55,8 +55,16 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 ### RF-M3-01 — Perfiles compartidos y su gestión
 
 - `EL SISTEMA` (hub) mantiene hasta 5 perfiles con nombre (1–20 caracteres, único), avatar
-  predefinido de la nueva colección de diseño y color personalizado con la inicial; no admite
-  imágenes propias subidas.
+  predefinido de la nueva colección de diseño y color elegido de una **paleta predefinida de
+  9 colores más "Por defecto"**; sin selector de color libre ni imágenes propias subidas.
+- `EL SISTEMA` muestra el círculo con la inicial solo como respaldo, cuando el perfil no
+  tiene avatar de la colección elegido: en el color de la paleta si se eligió uno, o en
+  gris simple si el color es "Por defecto".
+- `EL SISTEMA` usa el color elegido del perfil como **acento del tema** en el dispositivo:
+  toques ligeros en botones, barras de desplazamiento, barra de reproducción y elementos
+  destacados (herencia del ajuste de acento del MVP). El acento viaja con el perfil: cambia
+  al cambiar de perfil; el tema oscuro sigue siendo del dispositivo. Con "Por defecto" el
+  tema no recibe acento de color (acentos neutrales en gris).
 - `EL SISTEMA` gestiona perfiles (crear, editar, cambiar tipo adulto↔infantil, eliminar)
   únicamente desde el escritorio, protegido por el PIN según RF-M3-02.
 - `CUANDO` existe más de un perfil, `EL SISTEMA` (cada cliente) muestra el selector al abrir;
@@ -82,12 +90,15 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 - `EL SISTEMA` (hub) mantiene un único PIN numérico de 4 a 6 dígitos para toda la casa, con su
   código de recuperación de un solo uso mostrado al crearlo.
 - `CUANDO` se crea el primer perfil infantil sin PIN, `EL SISTEMA` exige definirlo antes de
-  guardar; también puede definirse desde Ajustes sin perfil infantil (protege la configuración).
+  guardar; también puede definirse desde Ajustes sin perfil infantil (protege la
+  configuración). El escritorio es la dueña única del alta y la gestión del PIN; única
+  excepción de arranque: si el PIN no existe, el panel del hub pide definirlo en su primer
+  acceso para protegerse a sí mismo (RF-M8-01).
 - `EL SISTEMA` solicita el PIN al entrar a un perfil adulto cuando existe PIN y al menos un
   perfil infantil, y al abrir Ajustes; no lo solicita al entrar al perfil infantil ni al
   cerrar la app; dentro de una sesión adulta ya desbloqueada, alternar entre perfiles adultos
   no vuelve a pedirlo.
-- `EL SISTEMA` bloquea los intentos durante 30 segundos tras 5 fallos; después reinicia el
+- `EL SISTEMA` bloquea los intentos durante 3 minutos tras 5 fallos; después reinicia el
   contador.
 - `CUANDO` se cambia o desactiva el PIN, `EL SISTEMA` exige el PIN actual; regenerar el código
   de recuperación también.
@@ -99,7 +110,7 @@ servir) y la experiencia personal viaja completa entre dispositivos.
   interacción nativa: teclado, pad numérico o mando).
 
 **Hecho cuando:**
-- El mismo PIN vale en las 3 plataformas y el bloqueo de 30 s se aplica en todas.
+- El mismo PIN vale en las 3 plataformas y el bloqueo de 3 minutos se aplica en todas.
 - Entrar al infantil nunca pide PIN; abrir Ajustes siempre lo pide (con PIN definido).
 - El código de recuperación restaure el PIN una vez y quede inservible tras usarse.
 
@@ -147,7 +158,8 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 - `CUANDO` dos dispositivos guardan progreso distinto del mismo contenido para el mismo
   perfil, `EL SISTEMA` conserva el registro más reciente; el progreso nunca retrocede.
 - `EL SISTEMA` guarda por dispositivo (no por perfil): volumen, preferencias de subtítulos y
-  de buffer, tema y acento (cambio frente al MVP, donde el volumen era por perfil).
+  de buffer y tema (cambio frente al MVP, donde el volumen era por perfil). El acento no es
+  dato de dispositivo: es el color del perfil y viaja con él (RF-M3-01).
 
 **Hecho cuando:**
 - Pausar en el escritorio y abrir la serie en Roku ofrece reanudar en el punto exacto.
@@ -164,7 +176,7 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 | Un solo PIN de la casa con código de recuperación | **Aceptada** |
 | Gestión de perfiles solo en el escritorio | **Aceptada** |
 | Avatares: nuevos diseños predefinidos + color con inicial; sin imágenes subidas | **Aceptada** (la colección nueva es tarea de diseño) |
-| Límites y puertas del MVP heredados (5 perfiles, PIN, 5 fallos/30 s) | **Aceptada** |
+| Límites y puertas del MVP heredados (5 perfiles, PIN; bloqueo de 5 fallos con 3 minutos de espera, decisión del dueño) | **Aceptada** |
 | Volumen y preferencias de audio/subtítulos por dispositivo (antes por perfil) | **Aceptada** (coherente con "apariencia local") |
 | Colección de avatares idéntica a la del MVP (27) | **Descartada**: serán diseños nuevos |
 
@@ -176,7 +188,7 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 |---|---|
 | RNF-M3-01 | El PIN se guarda solo con hash robusto en el hub; ninguna interfaz, registro o exportación lo revela. |
 | RNF-M3-02 | El cambio de perfil responde en menos de 1 s en red local y detiene la reproducción anterior de inmediato. |
-| RNF-M3-03 | El bloqueo de 30 s tras 5 fallos se aplica por cliente y queda registrado sin exponer datos personales. |
+| RNF-M3-03 | El bloqueo de 3 minutos tras 5 fallos se aplica sobre el estado del PIN de la casa en el hub y es compartido por todas las superficies (apps cliente y panel, RNF-M8-02), de modo que no se esquiva cambiando de dispositivo; queda registrado sin exponer datos personales. |
 | RNF-M3-04 | El filtrado por reglas del perfil ocurre en el hub al servir datos; ningún cliente recibe contenido bloqueado que deba descartar. |
 
 ---
@@ -187,11 +199,11 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 |---|---|---|
 | E-M3-01 | Nombre de perfil vacío, repetido o fuera de longitud | Se rechaza con mensaje específico. |
 | E-M3-02 | Hub caído al validar el PIN | Se usa el último estado cacheado; no se abre configuración protegida en caso de duda. |
-| E-M3-03 | PIN y código de recuperación perdidos | Restablecimiento del hub con confirmación reforzada (M8); se avisa la pérdida de ajustes protegidos. |
-| E-M3-04 | Perfil infantil intenta abrir Ajustes o gestión de perfiles | Se exige el PIN; si no es adulto, no accede. |
+| E-M3-03 | PIN y código de recuperación perdidos | Restablecimiento del hub con confirmación reforzada, ejecutado localmente en la máquina del servidor (RF-M8-06); se avisa la pérdida de ajustes protegidos. |
+| E-M3-04 | Perfil infantil intenta abrir Ajustes o gestión de perfiles | La entrada no se ofrece en su shell (M0); si de algún modo la alcanza, se exige el PIN y, al no validarse, no accede. |
 | E-M3-05 | Perfil eliminado mientras lo usa otro dispositivo | La baja se replica; ese dispositivo vuelve al selector. |
 | E-M3-06 | Cambio de perfil durante reproducción | La reproducción se detiene y se aplican los datos del nuevo perfil. |
-| E-M3-07 | Quinto intento de PIN fallido | Bloqueo de 30 s con cuenta visible; luego reinicio del contador. |
+| E-M3-07 | Quinto intento de PIN fallido | Bloqueo de 3 minutos con cuenta visible; luego reinicio del contador. |
 | E-M3-08 | Regla manual sobre un título retirado | La regla queda dormida y reaplica si la entrada vuelve. |
 | E-M3-09 | Hub sin perfiles (arranque de cero) | Los clientes muestran estado que remite al escritorio para crear el primer perfil adulto. |
 | E-M3-10 | Dos dispositivos cambian el mismo dato del perfil casi a la vez | Gana el más reciente; sin duplicados ni retrocesos. |
@@ -212,12 +224,30 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` Número y diseño de los avatares nuevos (tarea de diseño; la spec
-   solo exige que exista una colección predefinida).
-2. `[NECESITA ACLARACIÓN]` ¿El PIN también protege la apertura de ajustes en el panel del hub
-   (propuesto: el panel usa su propia protección, decidida en M8)?
-3. `[NECESITA ACLARACIÓN]` ¿El historial de búsquedas se conserva compartido entre
-   dispositivos (propuesto: sí, por perfil) o solo local?
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Colección de avatares**: se diseña en la planificación con la Arquitecta; la spec exige
+   solo una colección predefinida y el respaldo de círculo de color con inicial.
+2. **PIN y panel del hub**: el panel se protege con el PIN de la casa (decisión de M8), con
+   el mismo bloqueo de 3 minutos.
+3. **Historial de búsquedas**: compartido entre dispositivos por perfil (decisión de M6).
+4. **Acento del tema**: el color del perfil es el acento y viaja con el perfil; el tema
+   oscuro sigue siendo del dispositivo. La paleta es predefinida: 9 colores más "Por
+   defecto", que no acentúa el tema y deja el círculo en gris simple; no hay selector de
+   color libre.
+5. **Enmienda por revisión de QA (2026-12-18)**: el acento dejó de listarse como dato por
+   dispositivo (viaja con el perfil, RF-M3-05), el bloqueo de PIN pasó a quedar
+   explícitamente compartido entre superficies (RNF-M3-03), la tabla de herencia corrigió
+   30 s por 3 minutos (§5) y E-M3-04 se reconcilió con M0 (entrada no ofrecida al infantil;
+   PIN si la alcanza de algún modo). Pendiente de decisión del dueño: la dueña única del
+   alta del primer PIN y el restablecimiento del hub citado en E-M3-03.
+6. **Decisión del dueño (2026-12-18)**: el alta del primer PIN tiene dueña única (el
+   escritorio, RF-M3-02; excepción de arranque en el panel, RF-M8-01) y el restablecimiento
+   del hub con confirmación reforzada citado por E-M3-03 queda definido en M8 (RF-M8-06).
+   Cierra el pendiente del punto 5.
+7. **Decisión del dueño (2026-12-18)**: la ruta de restablecimiento citada por E-M3-03 es
+   local en la máquina del servidor, por consola o por los archivos del hub (RF-M8-06);
+   cierra el bloqueo de la reauditoría.
 
 ---
 
@@ -226,10 +256,10 @@ servir) y la experiencia personal viaja completa entre dispositivos.
 | Tema | Decisión |
 |---|---|
 | Perfiles | Hasta 5, de la casa, compartidos por el hub; gestión solo desde el escritorio |
-| Avatares | Colección nueva de diseño + color con inicial; sin imágenes propias |
+| Avatares | Colección nueva de diseño; sin avatar elegido, círculo con la inicial (color de la paleta o gris); paleta predefinida de 9 colores + "Por defecto" (neutro); sin selector libre ni imágenes propias |
 | PIN | Uno para la casa, 4–6 dígitos, hash en hub, código de recuperación de un uso |
 | Puertas | PIN a perfil adulto (si hay infantil) y a Ajustes; no al infantil ni al cerrar |
-| Bloqueo | 5 fallos → 30 s; sesión adulta desbloqueada no re-pide entre adultos |
+| Bloqueo | 5 fallos → 3 minutos; sesión adulta desbloqueada no re-pide entre adultos |
 | Reglas infantiles | Etiquetas (defecto: Adulto/Terror/Erótico) + listas manuales; manual > automática |
 | Adulto | Ocultación global como regla de la casa; infantil siempre bloqueado total |
 | Datos por perfil | Favoritos, me gusta, ver después, progreso, historiales, filas ocultas, colecciones |

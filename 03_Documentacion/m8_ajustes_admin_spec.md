@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M8 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (panel web), Windows/Roku/Android (ajustes locales mínimos) |
 | Herencia | MVP y borrador `hub_v1_spec.md`; decisiones de M1 (fuente), M3 (perfiles), M4 (guía), M7 (Inicio) |
 
@@ -35,7 +35,7 @@ sección de ajustes del escritorio administra cosas del hub.
 | Administrador | Todo el panel del hub (protegido con el PIN de la casa) |
 | Usuario adulto | Ajustes del escritorio (protegidos por el PIN según M3) |
 | Perfil infantil | Sin acceso a ajustes ni al panel |
-| Roku/Android | Sin panel de ajustes propio salvo mínimos de plataforma (M0) |
+| Roku/Android | Sin ajustes propios en la app; solo los ajustes nativos del propio sistema del dispositivo (volumen, subtítulos del sistema, "reducir movimiento" del sistema; no existe ajuste propio de la app en estas plataformas) |
 
 ---
 
@@ -57,18 +57,21 @@ sección de ajustes del escritorio administra cosas del hub.
 ### RF-M8-01 — Panel web del hub (protección y alcance)
 
 - `EL SISTEMA` (hub) sirve un panel web en la red local, íntegramente en español, protegido
-  con el **PIN de la casa**; tras validarlo, la sesión queda recordada en el navegador.
-- `EL SISTEMA` (panel) aplica el bloqueo de 30 s tras 5 fallos de PIN, como las apps cliente.
+  con el **PIN de la casa**; tras validarlo, la sesión queda recordada solo mientras viva la
+  sesión del navegador: al cerrarlo, el panel vuelve a pedir el PIN.
+- `EL SISTEMA` (panel) aplica el bloqueo de 3 minutos tras 5 fallos de PIN, como las apps
+  cliente (alineado con M3).
 - `EL SISTEMA` (panel) no responde desde fuera de la red local.
 - `EL SISTEMA` (panel) muestra, como mínimo, las secciones: Estado, Fuente,
   Sincronizaciones, Guía, Dispositivos, Conversiones, Catálogo y sagas, Diagnóstico, Acerca de.
 - `SI` el PIN de la casa no existe todavía, `ENTONCES EL SISTEMA` (panel) pide definirlo en
-  el primer acceso.
+  el primer acceso (excepción de arranque para protegerse a sí mismo; toda la gestión
+  posterior del PIN vive en el escritorio, RF-M3-02).
 
 **Hecho cuando:**
 - El panel abre desde el navegador del PC (y de cualquier navegador de la red local) y pide
-  el PIN de la casa la primera vez por dispositivo navegador.
-- Cinco fallos bloquean 30 s con cuenta visible.
+  el PIN de la casa en cada nueva sesión del navegador.
+- Cinco fallos bloquean 3 minutos con cuenta visible.
 - Fuera de la red local el panel no responde.
 
 ### RF-M8-02 — Secciones de administración del panel
@@ -97,10 +100,12 @@ sección de ajustes del escritorio administra cosas del hub.
 - `EL SISTEMA` (General) mantiene: instancia única, bandeja, inicio con Windows y recordar
   tamaño/posición de la ventana.
 - `EL SISTEMA` (Reproducción) mantiene: decodificación por hardware, tone mapping,
-  passthrough, subtítulos (estilo), autoplay del siguiente episodio y comportamiento de
-  reanudación; el buffer es por dispositivo (M5).
-- `EL SISTEMA` (Página de Inicio) gestiona: visibilidad de filas con "Restaurar filas", cupo
-  de filas de sagas y de géneros (0–8), anclaje de géneros y rotación diaria (M7). Trabaja
+  passthrough, subtítulos (estilo), el interruptor "salto al siguiente episodio" (antes
+  "autoplay del siguiente episodio"; RF-M5-06) y comportamiento de reanudación; el buffer
+  es por dispositivo (M5).
+- `EL SISTEMA` (Página de Inicio) gestiona: visibilidad de filas con "Restaurar filas"
+  (incluida la fila "Qué ver"), cupo de filas de sagas y de géneros (0–8), anclaje de
+  géneros y rotación diaria (M7). Trabaja
   con borrador: Aplicar persiste, Descartar revierte; las demás secciones guardan al instante.
 - `EL SISTEMA` (Biblioteca) gestiona solo lo personal del perfil: colecciones y etiquetas, y
   "Ocultar vistos". La gestión de sagas y la visibilidad de categorías del proveedor viven en
@@ -147,6 +152,27 @@ sección de ajustes del escritorio administra cosas del hub.
 - Los dos diagnósticos se abren sin secretos y sirven para localizar el fallo de su capa.
 - Buscar la contraseña del proveedor o el PIN en cualquier exportación da 0 coincidencias.
 
+### RF-M8-06 — Restablecimiento del hub con confirmación reforzada (ruta local, decisión del dueño)
+
+- `EL SISTEMA` ofrece el restablecimiento del hub como acción **local en la máquina del
+  servidor**, no en el panel web: se ejecuta desde la consola del hub o accediendo a los
+  archivos/datos donde el hub esté instalado (p. ej. su contenedor); el mecanismo exacto lo
+  precisa la Arquitecta. No existe ruta de restablecimiento por la red.
+- `CUANDO` se ejecuta, `EL SISTEMA` restablece el PIN de la casa y avisa de que se pierden
+  los ajustes protegidos por él; la operación queda registrada en el diagnóstico.
+- `EL SISTEMA` nunca borra por esta vía el catálogo ni los datos de usuario de la casa
+  (respaldo y datos en M10): el restablecimiento cubre el PIN y los ajustes protegidos.
+- `EL SISTEMA` nunca revela el PIN anterior (vive solo con hash): el restablecimiento deja
+  el PIN vacío y el siguiente acceso pide definir uno nuevo.
+- `CUANDO` termina, el panel y las apps cliente piden definir un PIN nuevo en el siguiente
+  acceso (el panel, en su primera pantalla sin PIN, RF-M8-01).
+
+**Hecho cuando:**
+- El restablecimiento solo es posible desde la propia máquina del servidor; desde el panel
+  o desde cualquier cliente no existe esa acción.
+- Tras restablecer, el PIN anterior y su código de recuperación quedan inservibles y el
+  catálogo y los datos de usuario siguen intactos.
+
 ---
 
 ## 5. Propuestas de valor añadido (aceptadas vs. descartadas)
@@ -181,7 +207,7 @@ sección de ajustes del escritorio administra cosas del hub.
 
 | ID | Situación | Comportamiento esperado |
 |---|---|---|
-| E-M8-01 | Cinco fallos de PIN en el panel | Bloqueo de 30 s con cuenta; luego reinicio del contador. |
+| E-M8-01 | Cinco fallos de PIN en el panel | Bloqueo de 3 minutos con cuenta; luego reinicio del contador. |
 | E-M8-02 | Hub caído al abrir el panel | Mensaje de servicio no disponible; sin panel fantasma. |
 | E-M8-03 | Acceso al panel desde fuera de la red | Sin respuesta; sin rutas de acceso remoto. |
 | E-M8-04 | Sesión del panel vencida | Pide el PIN de nuevo; nada queda abierto. |
@@ -193,6 +219,7 @@ sección de ajustes del escritorio administra cosas del hub.
 | E-M8-10 | Categoría del proveedor renombrada tras fijar su visibilidad | La decisión de visibilidad se conserva para el eje. |
 | E-M8-11 | Panel abierto en dos navegadores a la vez | Ambas sesiones funcionan; los cambios se ven en la siguiente consulta. |
 | E-M8-12 | Perfil infantil intenta abrir el panel | No sabe del panel; no hay acceso desde las apps cliente a la administración. |
+| E-M8-13 | Restablecimiento del hub ejecutado desde la máquina del servidor | El PIN queda vacío y se pide definirlo en el siguiente acceso; la operación quedó registrada y los ajustes protegidos vuelven a su estado inicial; catálogo y datos de usuario intactos (RF-M8-06). |
 
 ---
 
@@ -209,11 +236,31 @@ sección de ajustes del escritorio administra cosas del hub.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿La visibilidad de categorías del proveedor es decisión de la casa
-   (panel, propuesto) o por perfil (escritorio)? (Propuesto: de la casa; si un perfil
-   quisiera ocultar categorías, es caso de revisión.)
-2. `[NECESITA ACLARACIÓN]` ¿El panel permite también disparar el emparejamiento desde el
-   teléfono (propuesto: sí, cualquier navegador de la red local)?
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Visibilidad de categorías del proveedor**: decisión de la casa, gestionada en el panel
+   y aplicada a todos los perfiles.
+2. **Acceso al panel**: se abre desde cualquier navegador dentro de la red local
+   (escritorio, teléfono o cualquier equipo de la casa).
+3. **Enmienda por revisión de QA (2026-12-18)**: se precisó que Roku y Android no tienen
+   ajustes en la app (solo los nativos del sistema del dispositivo, §2). Pendientes de
+   decisión del dueño: la duración de la sesión recordada del panel (RF-M8-01) y el
+   restablecimiento del PIN de la casa citado por M3 (E-M3-03).
+4. **Decisión del dueño (2026-12-18)**: la sesión del panel queda recordada solo mientras
+   viva la sesión del navegador; al cerrarlo vuelve a pedir el PIN (RF-M8-01); el panel
+   define el primer PIN en su primer acceso como excepción de arranque y toda la gestión
+   posterior del PIN queda en el escritorio (RF-M3-02); se añadió el restablecimiento del
+   hub con confirmación reforzada (RF-M8-06), que da destino a la referencia de E-M3-03; y
+   el ajuste de reproducción se renombra "salto al siguiente episodio" (RF-M8-03, con
+   RF-M5-06). Cierra los pendientes del punto 3.
+5. **Limpieza de reauditoría (2026-12-18)**: §2 aclara que en Roku y Android el "reducir
+   movimiento" solo proviene del sistema del dispositivo (no existe ajuste propio de la
+   app en esas plataformas).
+6. **Decisión del dueño (2026-12-18)**: la ruta de restablecimiento (RF-M8-06) es **local
+   en la máquina del servidor** — consola del hub o acceso a los archivos/datos donde el
+   hub esté instalado (p. ej. su contenedor) —, nunca por la red ni desde el panel; así
+   E-M3-03 (PIN y código perdidos) tiene salida sin abrir rutas sin autenticar. Cierra el
+   bloqueo de la reauditoría.
 
 ---
 
@@ -221,10 +268,11 @@ sección de ajustes del escritorio administra cosas del hub.
 
 | Tema | Decisión |
 |---|---|
-| Panel | Web local, español, protegido con el PIN de la casa; sesión recordada |
+| Panel | Web local, español, protegido con el PIN de la casa; sesión recordada solo durante la sesión del navegador |
 | Alcance del panel | Estado, fuente, syncs, guía, dispositivos (tope 8), conversiones, catálogo y sagas, diagnóstico, versión |
 | Ajustes escritorio | General (sin idioma/tema), Reproducción, Página de Inicio (borrador), Biblioteca (solo personal), Perfiles y PIN, Almacenamiento, Actualizaciones, Diagnóstico, Acerca de |
 | Biblioteca repartida | Sagas y categorías → panel (casa); colecciones/etiquetas/"Ocultar vistos" → escritorio (perfil) |
 | Fábrica | Solo del dispositivo; el hub no se toca |
 | Diagnóstico | Dos niveles (cliente y hub), ambos sin secretos |
+| Restablecimiento del hub | Acción local en la máquina del servidor (consola del hub o sus archivos; nunca por red ni por el panel); restablece el PIN y los ajustes protegidos; catálogo y datos de usuario intactos (RF-M8-06) |
 | Regla de oro | Cada configuración vive en un único lugar |

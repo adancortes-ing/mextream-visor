@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M7 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (calcula selección diaria, novedades y similares), Windows/Roku/Android (filas) |
 | Herencia | M0 (Inicio aligerado), MVP y borrador `hub_v1_spec.md` |
 
@@ -14,7 +14,7 @@
 ## 1. Contexto y objetivo
 
 M7 define qué ve el usuario al abrir la app y cómo descubre contenido nuevo. El Inicio nuevo
-es deliberadamente más limpio que el del MVP: lo personal migró a "Espacio personal" (M0) y
+es deliberadamente más limpio que el del MVP: lo personal migró a "Mi espacio" (M0) y
 lo que queda es descubrimiento: selección diaria, sagas, géneros rotando y novedades.
 
 Objetivo: un Inicio que sorprende sin abrumar, coherente en las 3 plataformas, con todo el
@@ -48,8 +48,9 @@ cálculo editorial hecho por el hub.
 
 ### RF-M7-01 — Composición de Inicio
 
-- `EL SISTEMA` muestra en Inicio, en orden fijo: hero, Continuar viendo (si hay), Novedades
-  (solo si la última sync con cambios dejó novedades), la fila diaria y las filas de sagas y
+- `EL SISTEMA` muestra en Inicio, en orden fijo (composición fijada en M0, RF-M0-04): hero,
+  Continuar viendo (si hay), Novedades (mientras existan novedades vigentes en su ventana
+  de 7 días acumulada, RF-M1-04), la fila "Qué ver" y las filas de sagas y
   géneros.
 - `EL SISTEMA` no muestra en Inicio: Favoritos, "Ver después", "Me gusta", "Mejor
   valoradas", "Recomendaciones" de semillas ni "Ahora en TV" (descartada; la TV se visita
@@ -62,30 +63,35 @@ cálculo editorial hecho por el hub.
 
 **Hecho cuando:**
 - Con el cupo en 0 para ambos tipos, Inicio queda con hero, Continuar viendo, Novedades (si
-  hay) y fila diaria.
+  hay) y fila "Qué ver".
 - Las filas desaparecen y reaparecen según el contenido y el perfil, sin recargar la app.
 - El Inicio de Roku y Android respeta la misma composición adaptada a su shell (M0).
 
-### RF-M7-02 — Fila diaria con sesgo
+### RF-M7-02 — Qué ver
 
-- `EL SISTEMA` (hub) compone la fila diaria con una semilla que cambia por día local y mezcla
+- `EL SISTEMA` (hub) compone la fila "Qué ver" con una semilla por perfil y por día,
+  calculada con la fecha del hub (así todos los dispositivos del mismo perfil ven la misma
+  fila el mismo día, sea cual sea su zona), y mezcla
   géneros y sagas del catálogo, aplicando el perfil solicitante.
 - `EL SISTEMA` (hub) sesga la selección a los gustos del perfil cuando existen señales ("me
   gusta" con peso mayor, Favoritos con peso menor); sin señales, es aleatoria filtrada.
 - `EL SISTEMA` excluye de la fila: lo visto, "Continuar viendo", lo bloqueado y lo retirado.
 - `EL SISTEMA` rebaraja la fila al día siguiente o cuando el usuario modifica sus "me gusta"
   o favoritos.
-- `EL SISTEMA` usa la misma semilla diaria para el contenido del hero (M0).
+- `EL SISTEMA` usa la misma semilla diaria para el contenido del hero de Inicio y de las
+  pestañas (M0); el hero de Inicio recibe además las novedades vigentes.
 
 **Hecho cuando:**
-- Dos dispositivos del mismo perfil ven la misma fila diaria el mismo día.
+- Dos dispositivos del mismo perfil ven la misma fila "Qué ver" el mismo día.
 - Marcar un "me gusta" rebaraja la fila sin esperar al día siguiente.
-- Un perfil infantil recibe su propia fila diaria, filtrada por sus reglas.
+- Un perfil infantil recibe su propia fila "Qué ver", filtrada por sus reglas.
 
 ### RF-M7-03 — Rotación de filas de géneros y sagas
 
-- `EL SISTEMA` (hub) rota diariamente las filas de géneros entre los géneros normalizados
-  (nunca categorías basura del proveedor); un género con pocos títulos elegibles se salta.
+- `EL SISTEMA` (hub) rota diariamente las filas de géneros y de sagas **completamente al
+  azar con la misma semilla diaria**, con un ligero sesgo a los gustos y favoritos del
+  perfil cuando existen; los géneros provienen de la taxonomía normalizada (nunca
+  categorías basura del proveedor) y un género con pocos títulos elegibles se salta.
 - `EL SISTEMA` permite al usuario anclar géneros concretos (no rotan) y dejar el resto en
   rotación.
 - `EL SISTEMA` (hub) rota igualmente las filas de sagas canónicas disponibles con la misma
@@ -100,11 +106,13 @@ cálculo editorial hecho por el hub.
 
 ### RF-M7-04 — Novedades
 
-- `EL SISTEMA` (hub) publica las novedades de la última sync con cambios (M1) y las sirve
-  filtradas por perfil.
-- `EL SISTEMA` muestra la fila de novedades en Inicio mientras exista, y en las pestañas
-  Películas y Series como fila propia.
-- `CUANDO` no hay novedades vigentes, la fila desaparece de Inicio y de las pestañas.
+- `EL SISTEMA` (hub) publica las novedades vigentes acumuladas en su **ventana fija de 7
+  días** desde la detección (pueden provenir de varias sincronizaciones, RF-M1-04), y las
+  sirve filtradas por perfil.
+- `EL SISTEMA` muestra la fila de novedades en Inicio mientras la ventana esté vigente, y en
+  las pestañas Películas y Series como fila propia.
+- `CUANDO` la ventana de 7 días expira o no hay novedades vigentes, la fila desaparece de
+  Inicio y de las pestañas.
 
 **Hecho cuando:**
 - Tras una sync con altas, la fila aparece en las 3 plataformas sin reiniciar nada.
@@ -137,8 +145,8 @@ cálculo editorial hecho por el hub.
 | "Ahora en TV" en Inicio | **Descartada**: la TV se visita por su pestaña |
 | Similares en ficha calculados en el hub | **Aceptada** |
 | Rotación diaria de géneros con opción de anclar | **Aceptada** |
-| Semilla diaria única compartida entre fila diaria y hero | **Aceptada** |
-| "Mejor valoradas" y "Recomendaciones" como filas de Inicio | **Descartadas** (migran a Espacio personal y fichas) |
+| Semilla diaria única compartida entre fila "Qué ver" y hero | **Aceptada** |
+| "Mejor valoradas" y "Recomendaciones" como filas de Inicio | **Descartadas** (migran a Mi espacio y fichas) |
 | Descubrimiento con muestreo FNV-1a por arranque (herencia MVP) | **Sustituido** por la semilla diaria con sesgo |
 
 ---
@@ -147,7 +155,7 @@ cálculo editorial hecho por el hub.
 
 | ID | Criterio verificable |
 |---|---|
-| RNF-M7-01 | La fila diaria y las filas rotadas responden en menos de 1 s en red local. |
+| RNF-M7-01 | La fila "Qué ver" y las filas rotadas responden en menos de 1 s en red local. |
 | RNF-M7-02 | Los similares responden en menos de 1 s por título en red local con catálogo completo. |
 | RNF-M7-03 | El cálculo editorial (diaria, rotación, similares) ocurre una vez en el hub; ningún cliente repite cálculos. |
 | RNF-M7-04 | La composición de Inicio no bloquea la navegación: las filas completan de forma progresiva. |
@@ -158,16 +166,16 @@ cálculo editorial hecho por el hub.
 
 | ID | Situación | Comportamiento esperado |
 |---|---|---|
-| E-M7-01 | Sin señales de gusto en perfil nuevo | Fila diaria aleatoria filtrada; aparece igual, sin error. |
+| E-M7-01 | Sin señales de gusto en perfil nuevo | Fila "Qué ver" aleatoria filtrada; aparece igual, sin error. |
 | E-M7-02 | Sin novedades vigentes | La fila no existe en Inicio ni en pestañas. |
 | E-M7-03 | Sin sagas publicables (menos de 3 obras) | No hay filas de sagas; los títulos siguen accesibles por catálogo y búsqueda. |
 | E-M7-04 | Género con muy pocos títulos | Se salta en la rotación del día. |
-| E-M7-05 | Cambio de día durante una sesión abierta | La fila diaria se mantiene estable hasta el próximo arranque o resincronía de datos. |
+| E-M7-05 | Cambio de día durante una sesión abierta | La fila "Qué ver" se mantiene estable hasta el próximo arranque o resincronía de datos. |
 | E-M7-06 | Perfil infantil | Todas las filas (diaria, sagas, géneros, novedades, similares) llegan filtradas por el hub. |
 | E-M7-07 | Título sin carátula en filas o hero | Respaldo legible; sin huecos. |
 | E-M7-08 | Hub no responde | Filas con la caché del último estado; aviso de antigüedad; sin inventar filas. |
 | E-M7-09 | Fila ocultada por el usuario | No se muestra para ese perfil hasta restaurarla (M8). |
-| E-M7-10 | Título retirado que estaba en una fila | Desaparece de la fila; su historia queda en Espacio personal. |
+| E-M7-10 | Título retirado que estaba en una fila | Desaparece de la fila; su historia queda en Mi espacio. |
 | E-M7-11 | Saga con título único disponible | No se publica como fila (mínimo de publicación de M2). |
 | E-M7-12 | "Ver todo" de una fila rotada | Muestra el conjunto completo de esa fila del día con filtros. |
 
@@ -175,10 +183,10 @@ cálculo editorial hecho por el hub.
 
 ## 8. Fuera de alcance de este módulo
 
-- Las filas personales (Espacio personal, M0/M3).
+- Las filas personales (Mi espacio, M0/M3).
 - "Ahora en TV" (descartada).
 - Recomendaciones por semillas de "me gusta"/favoritos como fila de Inicio (viven en Espacio
-  personal; la señal sí alimenta el sesgo de la fila diaria).
+  personal; la señal sí alimenta el sesgo de la fila "Qué ver").
 - Parrilla editorial configurable compleja (orden de filas por arrastrar, secciones
   personalizadas); el orden es fijo con cupo configurable.
 - Catch-up y "por ver hoy" derivados de la guía (descartados con el módulo TV).
@@ -187,11 +195,21 @@ cálculo editorial hecho por el hub.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿El anclaje de géneros es por perfil (propuesto: sí) o de la casa?
-2. `[NECESITA ACLARACIÓN]` ¿Las sagas de Inicio rotan con la misma semilla diaria (propuesto:
-   sí) o se eligen fijas por popularidad?
-3. `[NECESITA ACLARACIÓN]` ¿La fila diaria muestra un solo elemento destacado o una fila
-   completa? (Propuesto: fila completa; en Roku puede renderizar como fila de mosaicos.)
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Fila diaria y Recomendaciones**: se mantienen ambas, cada una en su sitio; la fila
+   diaria de Inicio se renombra **"Qué ver"** (aleatoria con la semilla del día y ligero
+   sesgo a gustos), y Recomendaciones vive solo en Mi espacio, alimentada por las señales.
+2. **Anclaje de géneros**: por perfil; cada perfil fija sus géneros que no rotan.
+3. **Rotación de sagas y géneros**: completamente al azar con la misma semilla diaria, con
+   ligero sesgo a los gustos y favoritos del perfil cuando existen.
+4. **Forma de "Qué ver"**: fila completa; en Roku puede renderizar como fila de mosaicos.
+5. **Enmienda por revisión posterior**: el hero de Inicio se alimenta de novedades y "Qué
+   ver", y Mi espacio estrena hero propio con Recomendaciones (detalles en M0, RF-M0-05).
+6. **Enmienda por revisión de QA (2026-12-18)**: la composición de Inicio remite a M0
+   (RF-M0-04) y comparte su criterio de novedades (RF-M7-01, RF-M7-04); la semilla diaria es
+   por perfil y usa la fecha del hub para garantizar la fila idéntica entre dispositivos
+   (RF-M7-02).
 
 ---
 
@@ -199,9 +217,10 @@ cálculo editorial hecho por el hub.
 
 | Tema | Decisión |
 |---|---|
-| Composición | Hero + Continuar viendo + Novedades (si hay) + fila diaria + sagas (2) + géneros (3), 0–8 configurable |
+| Composición | Hero + Continuar viendo + Novedades (si hay) + fila "Qué ver" + sagas (2) + géneros (3), 0–8 configurable |
 | "Ahora en TV" | Eliminada de Inicio |
-| Fila diaria | Semilla por día local; sesgo a "me gusta" (1,0) y favoritos (0,5); rebaraja al cambiar gustos |
+| Qué ver | Semilla por día local; rotación al azar con ligero sesgo a "me gusta" (1,0) y favoritos (0,5); rebaraja al cambiar gustos |
+| Recomendaciones | Solo en Mi espacio, con las mismas semillas; requiere señales para existir |
 | Rotación | Diaria en géneros y sagas; anclaje de géneros opcional |
 | Similares | 5–15, saga canónica primero en cronología, calculados en el hub, ocultos con <5 |
 | Novedades | Inicio + pestañas; desaparece sin novedades; filtradas por perfil |

@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M4 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (parsea y sirve la guía), Windows/Roku/Android (TV en vivo y guía por canal) |
 | Herencia | Reglas del MVP y del borrador `hub_v1_spec.md` |
 
@@ -68,8 +68,10 @@ la pantalla dividida desaparece; el mapeo manual es tarea del administrador, no 
 - `EL SISTEMA` lista cada canal con logo, nombre y programa actual/siguiente; un canal sin
   logo muestra iniciales o color, nunca un hueco roto.
 - `EL SISTEMA` ofrece como categorías las del proveedor más Favoritos e Historial.
-- `EL SISTEMA` filtra la lista por nombre y categoría en tiempo real (mismos criterios del
-  buscador, M6).
+- `EL SISTEMA` filtra la lista de canales ya recibida en el cliente por nombre y categoría,
+  en tiempo real y con los mismos criterios de comparación del buscador (sin mayúsculas ni
+  acentos, M6); es un filtro sobre la lista visible, no una búsqueda del hub ni un índice
+  local, y funciona también con la lista cacheada (E-M4-14).
 - `EL SISTEMA` no muestra canales que el hub ya filtró por perfil (adulto bloqueado).
 
 **Hecho cuando:**
@@ -105,9 +107,11 @@ la pantalla dividida desaparece; el mapeo manual es tarea del administrador, no 
 
 ### RF-M4-03 — Ahora/siguiente y guía por canal
 
-- `EL SISTEMA` muestra ahora/siguiente según la prioridad heredada: guía mapeada XMLTV si el
-  canal lo está; si no, ahora/siguiente del panel del proveedor; sin datos, "Sin información"
-  y reproducción normal.
+- `EL SISTEMA` muestra ahora/siguiente según la prioridad: guía mapeada (manual en el panel,
+  la declarada por la lista `url-tvg` o la descubierta; precedencia en RF-M4-04); si el
+  canal carece de guía, ahora/siguiente del panel del proveedor solo cuando el proveedor
+  llegue a exponerlos (no es el caso de esta fuente: no entrega EPG, §1); sin ningún dato,
+  "Sin información" y reproducción normal.
 - `EL SISTEMA` ofrece la guía del canal de hoy y mañana en Windows, Roku y Android (lista de
   programas con título, descripción, inicio, fin y progreso si está en emisión).
 - `EL SISTEMA` convierte la guía a la zona horaria local y respeta los cambios de horario; si
@@ -133,15 +137,17 @@ la pantalla dividida desaparece; el mapeo manual es tarea del administrador, no 
 - `EL SISTEMA` (hub) mapea automáticamente por identificador y, en su defecto, por nombre y
   logo con el ranking heredado; la ambigüedad deja el canal sin mapear para resolución manual.
 - `CUANDO` el administrador configura una guía manual en el panel, `EL SISTEMA` (hub) la usa
-  con prioridad sobre la descubierta; la descubierta opera por defecto sin intervención.
+  con prioridad sobre la descubierta; la descubierta opera por defecto sin intervención. La
+  precedencia completa entre fuentes de guía es: manual en el panel > `url-tvg` declarada
+  por la lista > descubierta (`guides-v5`).
 - `CUANDO` transcurre más de un día desde la última actualización de guía, `EL SISTEMA`
   (hub) la refresca; el refresco manual vive en el panel.
 - `SI` una guía nueva está corrupta, incompleta o inaccesible, `ENTONCES EL SISTEMA` (hub)
   conserva la guía anterior y registra el fallo en el panel, sin romper a los clientes.
 - `EL SISTEMA` (hub) retiene la guía según la política heredada (horizonte de días a fijar
   con la Arquitecta) y sirve por canal bajo demanda.
-- La guía configurada manualmente en el panel prevalece sobre la declarada por la lista
-  (`url-tvg`).
+- Entre fuentes automáticas, la guía `url-tvg` declarada por la lista prevalece sobre la
+  descubierta (`guides-v5`).
 
 **Hecho cuando:**
 - Un XMLTV enorme se procesa en el servidor con progreso en el panel, sin bloquear a nadie.
@@ -215,7 +221,7 @@ la pantalla dividida desaparece; el mapeo manual es tarea del administrador, no 
 | E-M4-04 | XMLTV enorme | Procesado en el hub con progreso; los clientes no notan. |
 | E-M4-05 | Mapeo ambiguo (varios candidatos) | Canal queda sin mapear; se lista para resolución manual en el panel. |
 | E-M4-06 | Cambio de horario o zona declarada distinta | Programas a la hora local correcta en ambos cambios. |
-| E-M4-07 | Reloj del servidor desviado | La guía se calcula por la zona declarada, no por el reloj del proveedor. |
+| E-M4-07 | Reloj del servidor desviado | La guía se sirve por la zona declarada (o la local del servidor si no declara zona, RF-M4-03); el "ahora" de emisión se calcula con el reloj del servidor, nunca con el del proveedor. |
 | E-M4-08 | Sin canales en la fuente | TV muestra estado vacío explicativo; VOD sigue funcionando. |
 | E-M4-09 | Límite de conexiones al reproducir | Aviso con causa y alternativas; sin pantalla negra. |
 | E-M4-10 | Canal adulto con perfil infantil | No aparece en lista, filtro ni búsqueda; el hub ya lo filtró. |
@@ -225,6 +231,7 @@ la pantalla dividida desaparece; el mapeo manual es tarea del administrador, no 
 | E-M4-14 | Sin red | La lista y la guía cacheadas siguen visibles; reproducir avisa que requiere conexión. |
 | E-M4-15 | Programa pasado seleccionado en la guía | Detalle informativo sin acción de reproducción. |
 | E-M4-16 | Fuente solo con TV en vivo | TV funciona completa; Películas y Series muestran su estado vacío (M2). |
+| E-M4-17 | El proveedor cambia categoría o nombre de un canal mapeado manualmente | El mapeo manual se conserva (queda atado al identificador del canal) y sigue aplicando; si el canal desaparece, el mapeo queda dormido y reaplica si vuelve (E-M1-15). |
 
 ---
 
@@ -241,10 +248,17 @@ la pantalla dividida desaparece; el mapeo manual es tarea del administrador, no 
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` Horizonte de retención de la guía en el hub (heredado: 2 días de
-   programas; a confirmar con la Arquitecta al fijar el paquete de guía).
-2. `[NECESITA ACLARACIÓN]` ¿El PiP de TV en Windows se mantiene (heredado) o se elimina con
-   la simplificación? (Propuesto: mantener; es Windows-only y ya existe.)
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Retención de la guía en el hub**: se fija en la planificación técnica (Arquitecta);
+   la spec mantiene la base heredada (programas de 2 días) y exige que ninguna guía corrupta
+   sustituya a la vigente.
+2. **PiP de TV en Windows**: se mantiene (heredado), solo en esa plataforma.
+3. **Enmienda por revisión de QA (2026-12-18)**: se fijó la precedencia de fuentes de guía
+   (manual > `url-tvg` > descubierta; RF-M4-04), se condicionó la rama del panel del
+   proveedor a que el proveedor exponga ahora/siguiente, cosa que esta fuente no hace
+   (RF-M4-03), se aclaró que el filtro rápido de TV es local sobre la lista recibida con los
+   criterios del buscador (RF-M4-01), se precisó E-M4-07 y se añadió E-M4-17.
 
 ---
 

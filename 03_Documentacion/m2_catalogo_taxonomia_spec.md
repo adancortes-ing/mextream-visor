@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M2 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (dueño del catálogo), Windows/Roku/Android (consumen) |
 | Herencia | Reglas del MVP y del borrador `hub_v1_spec.md`, tomadas como punto de partida |
 
@@ -61,7 +61,8 @@ zonas de defectos históricos de la agrupación.
   (`exact`/`prefix`/`suffix`/`anywhere`, sin recortar el centro, resultado vacío conserva el
   crudo, idempotente).
 - `EL SISTEMA` (hub) deduce la calidad del nombre (`4K/UHD`, `FHD/1080`, `HD/720`, `SD`;
-  si no es concluyente, "Desconocida") y la muestra como insignia en tarjetas y fichas.
+  si no es concluyente, "Desconocida") y la muestra como insignia en la ficha; las tarjetas
+  no muestran calidad.
 - `EL SISTEMA` (hub) normaliza el contenedor a minúsculas y sin punto inicial.
 - `EL SISTEMA` (hub) ordena A–Z ignorando artículos iniciales (es/en) y acentos ("Ángel"
   junto a "Angel").
@@ -84,19 +85,29 @@ zonas de defectos históricos de la agrupación.
   versión: reproducir una tarjeta reproduce esa entrada.
 - `EL SISTEMA` permite que dos entradas del mismo título convivan visiblemente (p. ej. la
   misma película en dos calidades), mostrando la calidad para distinguirlas.
+- `CUANDO` existen otras entradas cuyo título normalizado coincide exactamente con el de la
+  ficha abierta (independientemente del año: un remake u otra edición aparece como otra
+  versión; coincidencia cerrada en §9-1), `EL SISTEMA` muestra en la ficha una fila de
+  "Otras versiones" con esas entradas como tarjetas que navegan a su ficha (no reproducción
+  directa).
+- `EL SISTEMA` muestra la fila solo cuando existen esas variantes; las secciones de
+  navegación y el buscador quedan planos, sin agrupar nada.
 - La biblioteca personal del usuario (favoritos, progreso, colecciones) referencia cada
   entrada individual, no a un grupo.
 
 **Hecho cuando:**
 - El catálogo completo del proveedor es navegable sin que nada quede oculto por agrupación.
 - Dos entradas del mismo título muestran ambas en rejilla, búsqueda, fila y ficha.
+- Desde una ficha con duplicados se salta a la otra versión en un paso (fila de "Otras
+  versiones"); ninguna fila de catálogo agrupa nada.
 - No existe en la interfaz ninguna acción "fusionar", "separar" ni "elegir versión".
 
 ### RF-M2-03 — Marcas de compatibilidad por plataforma
 
 - `EL SISTEMA` (hub) mantiene una matriz declarada de qué contenedores y códecs reproduce con
-  seguridad cada plataforma, y marca cada entrada del catálogo con su compatibilidad
-  (reproducible / según dispositivo / no disponible) por plataforma.
+  seguridad cada plataforma, y marca cada película y serie del catálogo con su compatibilidad
+  (reproducible / según dispositivo / no disponible) por plataforma; los canales de TV en
+  vivo no se marcan (ver más abajo).
 - La línea base declarada: Windows reproduce el espectro completo (mpv); Roku y Android
   garantizan MP4/HLS con H.264 y audio AAC/AC3/EAC3; HEVC queda "según dispositivo"
   (dispositivos 4K); DTS, AVI, TS sin encapsular y códecs exóticos quedan "no disponibles".
@@ -105,6 +116,9 @@ zonas de defectos históricos de la agrupación.
 - `CUANDO` una entrada no es reproducible en la plataforma solicitante, el cliente la marca
   u oculta según su política propia (M4/M5 definen la experiencia de cada plataforma).
 - `EL SISTEMA` (hub) recalcula las marcas tras cada sincronización y cuando cambia la matriz.
+- La matriz y sus marcas aplican solo a películas y series (VOD); los canales de TV en vivo
+  no se marcan por compatibilidad: se ofrecen siempre y los fallos de reproducción se
+  manejan en cada plataforma (RF-M4-02).
 - La conversión bajo demanda (M11) puede transformar una entrada "no disponible" en
   "reproducible" para Roku/Android; la marca se actualiza al concluir.
 
@@ -181,7 +195,9 @@ zonas de defectos históricos de la agrupación.
 ### RF-M2-08 — Contenido adulto (etiquetado)
 
 - `EL SISTEMA` (hub) etiqueta el contenido adulto por categoría del proveedor, género o marca
-  manual, con la marca manual prevaleciendo sobre la automática.
+  manual, con la marca manual prevaleciendo sobre la automática. Este módulo es el dueño de
+  la etiqueta y de su regla en el catálogo; la detección automática ocurre en la
+  sincronización (RF-M1-05) y alimenta esta etiqueta única.
 - `EL SISTEMA` entrega la etiqueta con el catálogo; la visibilidad la gobierna M3 (perfil y
   ocultación de la casa) y ninguna fila, búsqueda o ficha la elude.
 
@@ -196,6 +212,8 @@ zonas de defectos históricos de la agrupación.
 | Propuesta | Decisión |
 |---|---|
 | Catálogo sin desduplicación (todo se muestra) | **Aceptada**: simplifica y elimina defectos históricos |
+| Fila de "Otras versiones" en la ficha (navegación entre duplicados, no reproducción) | **Aceptada** en revisión: resuelve el caso real de cambiar de formato cuando uno falla |
+| Insignia de calidad solo en la ficha | **Aceptada** en revisión (tarjetas limpias) |
 | Matriz de compatibilidad por plataforma como concepto del catálogo | **Aceptada** (nueva; la señalaban ambos dictámenes) |
 | Línea base fija Android (MP4/HLS + H.264; HEVC según dispositivo) | **Aceptada** |
 | Sagas canónicas congeladas con ajustes de usuario | **Aceptada** |
@@ -224,7 +242,7 @@ zonas de defectos históricos de la agrupación.
 |---|---|---|
 | E-M2-01 | Título sin año | Se muestra sin año; las sagas canónicas de película lo descartan (ventana de años), las de serie lo admiten. |
 | E-M2-02 | Calidad no deducible | Insignia "Desconocida"; nunca se usa para ordenar o preseleccionar nada. |
-| E-M2-03 | Dos entradas del mismo título y año | Ambas se muestran; es el comportamiento esperado, no un defecto. |
+| E-M2-03 | Dos entradas del mismo título (mismo año o distinto) | Ambas se muestran en catálogo y búsqueda; en la ficha de cada una aparece la otra en la fila de "Otras versiones" (coincidencia por título normalizado exacto, sin considerar el año). |
 | E-M2-04 | Género numérico o de relleno del proveedor | Descartado en la frontera; no aparece ni puntúa en nada. |
 | E-M2-05 | Saga canónica con menos de 3 obras disponibles | No se publica como saga; sus títulos siguen accesibles individualmente. |
 | E-M2-06 | Entrada favorita retirada por el proveedor | Ficha informativa con aviso; fila y búsqueda la ocultan; progreso conservado. |
@@ -233,9 +251,10 @@ zonas de defectos históricos de la agrupación.
 | E-M2-09 | El proveedor renombra una categoría | El eje se actualiza; etiquetas y colecciones intactas. |
 | E-M2-10 | El proveedor cambia identificadores | Se conserva la identidad visible; el historial del usuario no se pierde. |
 | E-M2-11 | Catálogo en el límite de capacidad | El hub avisa en el panel y sigue operando con el máximo soportado. |
-| E-M2-12 | Marca de compatibilidad errónea (entrada marcada reproducible y el stream falla) | El cliente clasifica el fallo con causa legible; la marca se corrige en la próxima sync. |
+| E-M2-12 | Marca de compatibilidad errónea (entrada marcada reproducible y el stream falla) | El cliente clasifica el fallo con causa legible; en la próxima sync la marca se recalcula con la matriz vigente (RF-M2-03) y, si la causa era la matriz declarada, corregirla en el panel actualiza las marcas sin resincronizar el proveedor. |
 | E-M2-13 | Ajuste de saga sobre entrada retirada | El ajuste queda dormido y reaplica si la entrada vuelve. |
 | E-M2-14 | Colección con entrada retirada | Se listan con el aviso; no se eliminan de la colección. |
+| E-M2-15 | El proveedor retira una entrada durante una reproducción en curso | La reproducción en curso continúa hasta terminar o fallar por sí misma; la sincronización no la corta; al terminar no se ofrece siguiente y la ficha pasa a informativa (RF-M2-07). |
 
 ---
 
@@ -253,12 +272,26 @@ zonas de defectos históricos de la agrupación.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿Deseas algún agrupamiento puramente visual de entradas repetidas
-   (mostrar juntas sin fusionar datos), o el catálogo queda estrictamente plano?
-2. `[NECESITA ACLARACIÓN]` ¿La insignia de calidad se muestra siempre o solo cuando difiere
-   entre entradas del mismo título?
-3. `[NECESITA ACLARACIÓN]` Criterio de tamaño de las marcas de compatibilidad en el paquete
-   de catálogo (a fijar con la Arquitecta).
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Agrupamiento de repetidos**: catálogo estrictamente plano; la navegación entre
+   duplicados vive solo en la fila de "Otras versiones" de la ficha (coincidencia exacta de
+   título normalizado).
+2. **Insignia de calidad**: solo en la ficha; las tarjetas no la muestran.
+3. **Criterio de tamaño de las marcas de compatibilidad**: se fija en la planificación
+   técnica (Arquitecta); la spec exige solo que viajen con el catálogo.
+4. **Enmienda por revisión de QA (2026-12-18)**: se precisó que "Otras versiones" casa por
+   título normalizado exacto sin considerar el año (RF-M2-02, E-M2-03), que la corrección
+   de una marca errónea recálcula con la matriz vigente sin mecanismo de aprendizaje
+   (E-M2-12), que este módulo es el dueño de la etiqueta adulto y M1 la detecta en la sync
+   (RF-M2-08) y se añadió el caso de entrada retirada durante una reproducción (E-M2-15).
+   Si la matriz de compatibilidad aplica también a canales de TV en vivo queda en pregunta
+   al dueño (pendiente).
+5. **Decisión del dueño (2026-12-18)**: la matriz de compatibilidad y sus marcas aplican
+   solo a películas y series; los canales de TV en vivo no se marcan y sus fallos de
+   reproducción se manejan en RF-M4-02. Cierra la duda pendiente del punto 4.
+6. **Limpieza de reauditoría (2026-12-18)**: el primer bullet de RF-M2-03 se alineó con la
+   decisión del dueño (solo películas y series; los canales no se marcan).
 
 ---
 
@@ -267,10 +300,12 @@ zonas de defectos históricos de la agrupación.
 | Tema | Decisión |
 |---|---|
 | Desduplicación | Ninguna; catálogo plano tal como llega, saneado en presentación |
+| Otras versiones | Fila dentro de la ficha con duplicados de título normalizado exacto; solo navegación a la ficha de cada variante |
+| Insignia de calidad | Solo en la ficha; las tarjetas no la muestran |
 | Versiones | Sin selector ni grupos; una entrada = una tarjeta |
 | Normalización | Título limpio, año, calidad deducida, contenedor, A–Z con artículos/acentos |
 | Higiene | Género/nota saneados una vez en el hub (frontera), nunca por superficie |
-| Compatibilidad | Matriz declarativa por plataforma; marcas calculadas en el hub y viajan con el catálogo |
+| Compatibilidad | Matriz declarativa por plataforma, solo para películas y series; los canales de TV en vivo no se marcan (fallos en reproducción, RF-M4-02); marcas calculadas en el hub y viajan con el catálogo |
 | Línea base Roku/Android | MP4/HLS + H.264 + AAC/AC3/EAC3; HEVC según dispositivo; DTS/AVI/TS no disponibles |
 | Sagas | Canónico congelado (274 entradas) + ajustes del usuario; publicación con 3+ miembros |
 | Categorías proveedor | Eje secundario con conteos; clasificación propia por género normalizado |

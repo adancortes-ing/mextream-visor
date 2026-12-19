@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M9 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (autoridad de confianza), Windows/Roku/Android (clientes) |
 | Herencia | Borrador `hub_v1_spec.md` (RFH-11/12/15/18) |
 
@@ -55,7 +55,8 @@ nuevas.
 - `CUANDO` un cliente en la red local introduce el código vigente, `EL SISTEMA` (hub) crea el
   vínculo de confianza, entrega su credencial de cliente y lo registra en la lista de
   dispositivos.
-- `EL SISTEMA` (panel) anuncia cada conexión nueva al momento (nombre y fecha).
+- `EL SISTEMA` (panel) registra cada conexión nueva al momento en la lista de dispositivos
+  (nombre y fecha) y, si el panel está abierto, la anuncia en vivo.
 - `EL SISTEMA` (cliente) se propone a sí mismo con un nombre automático (modelo de TV, nombre
   del PC); el administrador puede renombrarlo desde el panel.
 - `EL SISTEMA` rechaza todo cliente sin credencial válida; las apps muestran el flujo de
@@ -71,7 +72,7 @@ nuevas.
 ### RF-M9-02 — Alcance del acceso de un cliente
 
 - `EL SISTEMA` (cliente emparejado) consume del hub: catálogo con marcas de compatibilidad,
-  guía, datos de perfil, búsqueda, fila diaria y similares, y URLs de reproducción resueltas.
+  guía, datos de perfil, búsqueda, fila "Qué ver" y similares, y URLs de reproducción resueltas.
 - `EL SISTEMA` (cliente) nunca recibe usuario y contraseña del proveedor por separado; la URL
   jugable puede llevar la cuenta incrustada por protocolo del proveedor (M5) y viaja solo por
   la red local.
@@ -93,6 +94,11 @@ nuevas.
   es el proveedor de la fuente.
 - `EL SISTEMA` (hub) registra los accesos de clientes (entradas, revocaciones, rechazos) sin
   tokens ni datos personales.
+- `CUANDO` un cliente detecta un rechazo del proveedor por límite de conexiones durante su
+  reproducción, `EL SISTEMA` (cliente) lo reporta al hub por la misma vía autenticada de su
+  credencial; esta ruta de reporte cliente→hub es propiedad de este módulo (cierra la
+  referencia de RF-M1-03), viaja sin secretos del proveedor y el hub la registra y la
+  expone a los clientes (RF-M1-03).
 
 **Hecho cuando:**
 - Desde fuera de la red el hub no responde en ninguna vía.
@@ -110,6 +116,9 @@ nuevas.
   credenciales y los clientes vuelven a emparejarse.
 - `EL SISTEMA` (cliente) guarda su credencial en el almacén seguro propio de su plataforma y
   nunca la registra ni la expone.
+- `EL SISTEMA` (cliente revocado o desemparejado) conserva su caché local navegable: es
+  suya (decisión del dueño 2026-12-18); pierde el servicio del hub (catálogo nuevo, guía,
+  datos y URLs), no su última vista.
 
 **Hecho cuando:**
 - Revocar mientras el dispositivo reproduce corta la reproducción con aviso claro.
@@ -157,9 +166,10 @@ nuevas.
 | E-M9-07 | Cliente reinstalado con credencial borrada | Vuelve al flujo de emparejamiento; la caché local se conserva. |
 | E-M9-08 | Cliente revocado reintenta con su token viejo | Rechazo limpio y aviso de revocado; sin intentos infinitos. |
 | E-M9-09 | Hub sin conexión a Internet | El servicio a los clientes de la casa sigue funcionando; solo la sync falla. |
-| E-M9-10 | Intento de acceso desde fuera de la red | Sin respuesta; queda registrado si es interno a la red. |
+| E-M9-10 | Intento de acceso desde fuera de la red | Sin respuesta y sin registro (el intento no alcanza el servicio); los intentos internos con credencial inválida sí quedan registrados en el historial de accesos (RF-M9-03). |
 | E-M9-11 | Credencial filtrada | La revocación es el único remedio y es inmediata; los códigos de un solo uso limitan la ventana. |
 | E-M9-12 | Nombre de dispositivo duplicado en el panel | Permitido con distinción por fecha/identidad; el administrador puede renombrar. |
+| E-M9-13 | Se restaura un respaldo del hub (RF-M10-01) | Las credenciales y vínculos de los dispositivos emparejados siguen válidos: el respaldo contiene datos de usuario, no credenciales; nadie necesita re-emparejar por la restauración (patrón de datos dormidos, decisión 1A de M1). |
 
 ---
 
@@ -175,11 +185,17 @@ nuevas.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿El cliente desemparejado conserva su caché local navegable
-   (propuesto: sí, la caché es suya) o se borra al revocar?
-2. `[NECESITA ACLARACIÓN]` Modelo exacto de transporte seguro hub↔cliente: lo fija la
-   Arquitecta (token por sesión, TLS local, etc.); la spec solo exige sin secretos del
-   proveedor en tránsito por separado.
+1. **Cerrada — Decisión del dueño (2026-12-18)**: un cliente desemparejado SÍ conserva su
+   caché local navegable (RF-M9-04); pierde el servicio del hub, no su última vista.
+2. **En verificación con la Arquitecta (decisión del dueño 2026-12-18)**: el modelo de
+   transporte seguro hub↔cliente lo verifica el dueño con la Arquitecta (RNF-M9-05); la
+   spec solo exige que no viajen secretos del proveedor por separado. No bloquea la
+   aprobación.
+3. **Cerradas — Alineamiento de reauditoría (2026-12-18)**: la ruta de reporte
+   cliente→hub de rechazos por límite de conexiones es propiedad de M9 (RF-M9-03, cierra
+   la referencia de RF-M1-03); los vínculos y credenciales sobreviven a la restauración de
+   un respaldo (E-M9-13); y se precisaron el registro/notificación de conexiones nuevas
+   (RF-M9-01) y el caso de accesos desde fuera de la red (E-M9-10).
 
 ---
 
@@ -196,3 +212,4 @@ nuevas.
 | Red | Solo local; sin acceso remoto; sin telemetría |
 | Credenciales | Proveedor solo en el hub; credencial de cliente en almacén nativo |
 | Reinstalación | Cliente re-empareja; la caché local se conserva; restablecer el hub revoca todo |
+| Caché al revocar | El cliente desemparejado conserva su caché local navegable (decisión del dueño 2026-12-18) |

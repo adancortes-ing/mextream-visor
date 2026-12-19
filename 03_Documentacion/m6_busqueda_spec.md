@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M6 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (único buscador), Windows (esquema completo), Android/Roku (simplificado) |
 | Herencia | Reglas del MVP y del borrador `hub_v1_spec.md` |
 
@@ -17,6 +17,11 @@ M6 define el único punto de entrada al contenido por texto. La búsqueda es un 
 hub**: un solo índice, siempre correcto, con las marcas de compatibilidad del solicitante ya
 incluidas y las restricciones del perfil ya aplicadas. Ningún cliente mantiene índice propio
 ni busca sobre su caché (consecuencia aceptada: sin hub no hay búsqueda).
+
+Rol de la caché local del cliente (art. 2 de la constitución): su SQLite/FTS5 sirve a la
+navegación offline que define M10, no a la búsqueda; este módulo no define índice ni
+búsqueda local en clientes (RF-M6-03). El uso exacto de FTS5 en esa caché se precisa con la
+Arquitecta en la planificación técnica.
 
 Objetivo: encontrar cualquier cosa en menos de un segundo, sin errores de acentos y sin que
 el perfil infantil vea lo que no debe.
@@ -70,7 +75,9 @@ el perfil infantil vea lo que no debe.
   (y por categoría en Windows, vía filtros).
 - `EL SISTEMA` busca insensible a mayúsculas y acentos ("corazon" encuentra "Corazón") con
   resultados mientras se escribe, tras una pausa de 250 ms.
-- `EL SISTEMA` limita cada respuesta a 60 resultados por tipo.
+- `EL SISTEMA` limita cada respuesta a 80 resultados por tipo en Windows y a 60 en Android
+  y Roku. La búsqueda por sinopsis queda descartada en todas las plataformas (solo
+  título, género, año y reparto).
 - `EL SISTEMA` registra el historial de las últimas 10 búsquedas por perfil (compartido entre
   dispositivos), mostrado al abrir sin texto y borrable por entrada o completo.
 - `EL SISTEMA` muestra estados diferenciados: "sin resultados en este tipo" (con sugerencia
@@ -101,7 +108,9 @@ el perfil infantil vea lo que no debe.
 
 - `EL SISTEMA` (Windows) ofrece el esquema completo: en Películas, filtros de género,
   año/década, calidad, colección y estado de visionado; en Series, género, año/década,
-  colección y estado; en TV, categoría, favoritos y con EPG. Una calidad desconocida no
+  colección y estado; en TV, categoría, favoritos y con EPG (canal con guía resuelta:
+  mapeo asignado y datos vigentes servidos por el hub; un canal sin mapeo o sin datos de
+  guía no aparece con ese filtro). Una calidad desconocida no
   aparece al filtrar por calidad.
 - `EL SISTEMA` (Android y Roku) ofrece el esquema simplificado: texto + tipo, **sin** filtros
   de género/año/estado/colección/calidad.
@@ -147,7 +156,7 @@ el perfil infantil vea lo que no debe.
 | RNF-M6-01 | Respuesta de búsqueda en menos de 1 s en red local con catálogo completo (~150.000 ítems). |
 | RNF-M6-02 | La pausa de escritura es de 250 ms y las respuestas cancelan la anterior (sin resultados viejos). |
 | RNF-M6-03 | El índice del hub se reconstruye al cerrar cada sincronización sin bloquear el servicio. |
-| RNF-M6-04 | Los límites de resultados (60 por tipo) y de historial (10) son consistentes en las 3 plataformas. |
+| RNF-M6-04 | Los límites de resultados (80 por tipo en Windows; 60 en Android y Roku) y de historial (10) son consistentes entre sincronías. |
 
 ---
 
@@ -180,10 +189,15 @@ el perfil infantil vea lo que no debe.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿La búsqueda por sinopsis interesa en Windows como filtro o
-   señal adicional? (Propuesto: no, heredar solo título/género/año/reparto.)
-2. `[NECESITA ACLARACIÓN]` Cota exacta de resultados por tipo en "Todo" (60 heredado) y si
-   "Ver todo" eleva a un máximo mayor en Windows.
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Búsqueda por sinopsis**: descartada, incluso en Windows; solo título, género, año y
+   reparto.
+2. **Cota de resultados**: 80 por tipo en Windows; 60 en Android y Roku. No hay "Ver todo"
+   por encima de la cota en el buscador.
+3. **Enmienda por revisión de QA (2026-12-18)**: se delimitó el rol de la caché local del
+   cliente (navegación offline de M10; sin índice ni búsqueda local en clientes) y se
+   definió el filtro "con EPG" como canal con guía resuelta en el hub (RF-M6-04).
 
 ---
 
@@ -194,7 +208,7 @@ el perfil infantil vea lo que no debe.
 | Motor | Solo el hub; los clientes no indexan; sin hub no hay búsqueda |
 | Tipos | Todo, Películas, Series, TV; "Todo" agrupado con conteo y "Ver todo" por grupo |
 | Criterios | Título, género, año, reparto; canales por nombre (categoría vía filtros) |
-| Insensibilidad | Mayúsculas y acentos; pausa 250 ms; 60 resultados por tipo |
+| Insensibilidad | Mayúsculas y acentos; pausa 250 ms; cota 80 en Windows, 60 en Android/Roku; sin sinopsis |
 | Filtros | Windows completo; Android y Roku simplificados (texto + tipo) |
 | TV en vivo | Filtro rápido por nombre y categoría dentro de TV (M4) |
 | Historial | 10 búsquedas por perfil, compartidas, borrables |

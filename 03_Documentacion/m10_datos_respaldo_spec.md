@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M10 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (dueño y respaldado), Windows/Roku/Android (caché local) |
 | Herencia | MVP (RF-17) y borrador `hub_v1_spec.md` (RFH-05/06, RFH-15) |
 
@@ -48,12 +48,16 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
 ### RF-M10-01 — Respaldo del hub
 
 - `EL SISTEMA` (hub) crea un respaldo automático diario de **solo los datos de usuario**:
-  perfiles, PIN y reglas de la casa, favoritos, "me gusta", "Ver después", progreso y visto,
+  perfiles, PIN (solo su hash, nunca en claro: art. 5), reglas de la casa, favoritos, "me gusta", "Ver después", progreso y visto,
   historiales, filas ocultas, colecciones y etiquetas, mapeos EPG manuales y ajustes de
   administración de la casa (sagas, categorías, conversiones configuradas).
 - `EL SISTEMA` no respalda catálogo ni guía: se regeneran al sincronizar; por eso las copias
   son ligeras.
 - `EL SISTEMA` conserva las 4 copias más recientes y elimina la más antigua al crear una.
+- Las copias se guardan en una **carpeta propia del servidor**, sin rutas fuera (decisión
+  del dueño 2026-12-18): la v1 no ofrece respaldo a rutas externas ni nube.
+- Las copias se guardan **tal cual, sin cifrado** (decisión del dueño 2026-12-18); la
+  protección la aporta el propio servidor.
 - `EL SISTEMA` (panel) ofrece copia manual en cualquier momento y restauración de una copia
   con confirmación reforzada.
 - `CUANDO` se detecta corrupción en la base, `EL SISTEMA` lo informa en el panel y ofrece
@@ -72,10 +76,13 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
   compatibilidad), guía por canal, datos del perfil y filas editoriales.
 - `MIENTRAS` el hub no responde, `EL SISTEMA` (cliente) navega ese estado con la antigüedad
   visible; la búsqueda y las URLs nuevas requieren el hub (M6/M5).
-- `CUANDO` el cliente cambia datos sin conexión (favorito, progreso, visto), los guarda
-  localmente con fecha y los encola.
+- `CUANDO` el cliente cambia datos personales sin conexión (favoritos, "me gusta", "Ver
+  después", progreso, visto, historiales y filas ocultas; lista cerrada, RF-M3-05), los
+  guarda localmente y los encola.
 - `CUANDO` el hub vuelve, `EL SISTEMA` (cliente) envía los cambios pendientes y el hub los
-  aplica respetando "el más reciente gana"; nunca se duplican listas ni retrocede progreso.
+  aplica respetando "el más reciente gana": la recencia la decide la hora de guardado que
+  registra el servidor al recibir cada cambio, no el reloj del cliente (coherente con
+  E-M5-16; decisión del dueño 2026-12-18); nunca se duplican listas ni retrocede progreso.
 - `EL SISTEMA` (cliente) distingue en la interfaz el estado: conectado, navegando con caché,
   con cambios pendientes de enviar.
 
@@ -103,7 +110,8 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
 ### RF-M10-04 — Exportación e importación de datos de usuario
 
 - `EL SISTEMA` (panel) exporta los datos de usuario de la casa a un archivo portable
-  **sin credenciales**: perfiles, PIN y reglas (sin el PIN en claro ni el hash), listas,
+  **sin credenciales**: perfiles, PIN y reglas (sin el PIN en claro ni el hash; distinto
+  del respaldo, que sí contiene el hash del PIN, RF-M10-01), listas,
   progreso, historiales, filas ocultas, colecciones, mapeos EPG y ajustes de administración.
 - `EL SISTEMA` (panel) importa con dos modos: **combinar** (añade lo que falta y conserva lo
   local en conflictos, sin duplicar) o **reemplazar** el conjunto elegido, con confirmación.
@@ -124,7 +132,8 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
   fábrica del hub** con confirmación reforzada: borra catálogo, guía, perfiles y datos de
   usuario, e invalida todas las credenciales de dispositivos (M9).
 - `EL SISTEMA` avisa antes del restablecimiento que los datos de la casa se perderán salvo
-  respaldos y exportaciones guardados fuera del hub.
+  exportaciones guardadas fuera del servidor; los respaldos viven en la carpeta propia del
+  servidor y quedan sujetos al restablecimiento.
 - `EL SISTEMA` (cliente) permite limpiar su caché local sin tocar los datos de la casa.
 - Al eliminar una fuente (cambio de proveedor), los datos de usuario se conservan hasta el
   borrado manual.
@@ -168,16 +177,16 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
 |---|---|---|
 | E-M10-01 | Respaldo diario falla por disco lleno | Aviso en el panel; se detiene la escritura sin corromper; reintento al día siguiente. |
 | E-M10-02 | Restauración de copia fallida | Se conserva el estado actual; se ofrece intentar otra copia. |
-| E-M10-03 | Base del hub dañada | Detección, aviso y oferta de restaurar la última copia válida; clientes navegan con caché mientras. |
+| E-M10-03 | Base del hub dañada | Detección, aviso y oferta de restaurar la última copia válida; clientes navegan con caché mientras. Si la corrupción impide servir el panel, la indicación queda accesible por la vía local del servidor (la misma ruta que RF-M8-06), con la guía. |
 | E-M10-04 | Cliente con muchos cambios offline acumulados | Se envían todos al volver; sin duplicados; sin pérdida. |
 | E-M10-05 | Conflicto de "visto" entre dos dispositivos | Gana el más reciente; el menos reciente no se pierde de la historia. |
 | E-M10-06 | Importación con datos duplicados | Combinar conserva lo local y añade lo que falta; reemplazar sustituye con confirmación. |
 | E-M10-07 | Importación en hub con otra fuente | Se vinculan los datos tras dar de alta la fuente; sin mezclar catálogos. |
 | E-M10-08 | Roku sin almacenamiento permanente | Caché de sesión; aviso de antigüedad normal; nada se rompe. |
 | E-M10-09 | Desinstalar un cliente | Los datos de la casa quedan en el hub; su caché local se va con el dispositivo. |
-| E-M10-10 | Fábrica del hub con respaldos dentro del servidor | Se avisa la pérdida; lo guardado fuera sobrevive. |
+| E-M10-10 | Fábrica del hub con respaldos dentro del servidor | Se avisa la pérdida de lo que vive en el servidor (respaldos incluidos); lo guardado fuera del servidor (exportaciones) sobrevive. |
 | E-M10-11 | Cambio offline de un perfil eliminado en otro dispositivo | Se descarta el cambio al reconciliar; el dispositivo vuelve al selector. |
-| E-M10-12 | Hub restaurado con datos más viejos que la caché de un cliente | El cliente re-sincroniza y se adapta; la casa manda. |
+| E-M10-12 | Hub restaurado con datos más viejos que la caché de un cliente | El cliente re-sincroniza y envía sus cambios pendientes; gana el cambio más reciente y el progreso nunca retrocede (RF-M10-02; decisión del dueño 2026-12-18, la misma regla de RF-M3-05/E-M5-16, no "la casa manda"). |
 | E-M10-13 | Disco del servidor lleno durante la sync | Se informa, se detiene la escritura y nada se corrompe. |
 
 ---
@@ -195,12 +204,19 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿Dónde se guardan las copias de respaldo: en el propio servidor
-   (propuesto: carpeta de respaldos del hub) o también fuera (ruta configurada)?
-2. `[NECESITA ACLARACIÓN]` ¿Las copias de respaldo se cifran o quedan planas en el servidor?
-   (A decidir con la Arquitecta; contienen datos personales pero no secretos.)
-3. `[NECESITA ACLARACIÓN]` Persistencia de caché en Roku: a responder con la app de
-   reconocimiento; la spec queda condicional para esa plataforma.
+1. **Cerrada — Decisión del dueño (2026-12-18)**: las copias de respaldo se guardan en una
+   carpeta propia del servidor, sin rutas fuera (RF-M10-01).
+2. **Cerrada — Decisión del dueño (2026-12-18)**: las copias se guardan tal cual, sin
+   cifrado (RF-M10-01); la protección la aporta el propio servidor.
+3. **En verificación con la app de reconocimiento**: la persistencia de caché en Roku se
+   responde con la app de reconocimiento (insumo para `roku_v1`); la spec queda condicional
+   para esa plataforma (RF-M10-03, E-M10-08). No bloquea la aprobación.
+4. **Cerradas — Decisión del dueño y alineamiento de reauditoría (2026-12-18)**: en la
+   reconciliación gana el cambio más reciente, también ante un respaldo viejo restaurado
+   (E-M10-12 corregido); el respaldo contiene el PIN solo como hash, nunca en claro
+   (RF-M10-01); la recencia la decide la hora de guardado del servidor (RF-M10-02); la
+   lista de cambios offline es cerrada (RF-M10-02); y la oferta de restauración tiene vía
+   local si el panel no responde (E-M10-03).
 
 ---
 
@@ -208,7 +224,7 @@ navegar sin hub, y envían sus cambios al volver sin perder nada.
 
 | Tema | Decisión |
 |---|---|
-| Respaldo | Diario automático de solo datos de usuario; 4 copias; manual y restauración desde el panel |
+| Respaldo | Diario automático de solo datos de usuario; 4 copias en carpeta propia del servidor, sin rutas fuera y sin cifrado; manual y restauración desde el panel |
 | Catálogo/guía | No se respaldan; se regeneran al sync |
 | Offline | Clientes navegan su último estado; cambios encolados con fecha; "más reciente gana" |
 | Búsqueda sin hub | No existe (M6); navegación sí |

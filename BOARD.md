@@ -2,42 +2,45 @@
 **Última actualización:** 2026-12-18
 
 ## 1. Gobierno Base
-- **Constitución:** `03_Documentacion/constitucion.md` (`PENDIENTE`; propuesta `hub_v1` en BORRADOR; el usuario avisará)
-- **Manual Técnico:** `AGENTS.md` (`ACTIVO`; en la raíz, junto a este tablero)
+- **Constitución:** `03_Documentacion/constitucion.md` (`APROBADO`; 10 artículos; artículos 4 y 10 enmendados por decisión del dueño)
+- **Manual Técnico:** `AGENTS.md` (`ACTIVO`; specs M0–M12 aprobadas y validadas por QA)
 
 ## 2. Unidad Activa
 - **Identificador (`<id>`):** `M0`
 - **Inicio:** `2026-12-18`
-- **Fase SDD:** `Inicialización`
-- **En turno:** `ninguno (inicialización cerrada)`
-- **Siguiente compuerta humana:** Constitución pendiente; el usuario avisará cuando la haya revisado. No avanzar a Plan.
+- **Fase SDD:** `Tasks`
+- **En turno:** `ninguno (planificación entregada)`
+- **Siguiente compuerta humana:** Decisión del dueño; sin contacto con QA por orden explícita.
 
 ## 3. Semáforo de Entregables (`M0`)
 | Artefacto | Rol | Estado | Fecha | Nota breve (máx. 8 palabras) |
 | :--- | :--- | :--- | :--- | :--- |
-| `m0_identidad_shell_spec.md` | Analista | BORRADOR | 2026-12-18 | Especificación lista, falta aprobación |
-| `m0_plan.md` | Arquitecto | PENDIENTE | — | Esperando spec aprobada |
-| `m0_task.md` | Arquitecto / QA | PENDIENTE | — | Esperando plan técnico |
+| `mapa_fases_maestro.md` | Arquitecto | APROBADO | 2026-12-18 | Aprobado por el dueño |
+| `m0_identidad_shell_spec.md` | Analista | APROBADO | 2026-12-18 | Cerrada y validada por QA |
+| `m0_plan.md` | Arquitecto | COMPLETADO | 2026-12-18 | 50 planes en tres subcarpetas |
+| `m0_task.md` | Arquitecto / QA | COMPLETADO | 2026-12-18 | 50 tareas en tres subcarpetas |
 | `m0_backend.md` | Backend | PENDIENTE | — | Esperando tareas auditadas |
 | `m0_frontend.md` | Frontend | PENDIENTE | — | Esperando tareas auditadas |
-| `m0_qa.md` | QA | PENDIENTE | — | Esperando entrega de código |
+| `m0_qa.md` | QA | PENDIENTE | — | Sin contacto por orden del dueño |
 | `m0_deploy.md` | DevOps | PENDIENTE | — | Esperando `QA: APROBADO` |
 
 ## 4. Trampas y Bloqueos Activos
-- Specs M0–M12 en BORRADOR: ninguna aprobada; no pasar a Plan sin aprobación.
-- No existe `constitucion.md` vigente; propuesta `hub_v1` espera autorización expresa.
-- Monorepo: Windows y Hub mergean a `main`; Android y Roku quedan en su propia rama.
-- Solo se rastrea código fuente y texto; omitir `02_Diseno`, `04_Recursos`, `05_Gestion`, `06_Testing`, `07_Releases`.
+- 100 archivos entregados y verificados: principal 50, Roku 26, Android 24.
+- Subcarpetas: `linea_principal`, `linea_roku`, `linea_android` bajo `03_Documentacion`.
+- Sin contacto con QA hasta nueva orden del dueño.
+- Linea principal a `main`; Roku y Android en ramas propias sin merge a `main`.
+- Puente técnico: cita `Ported from ViuStream Pro` en cada pieza portada.
+- Transporte hub↔cliente y caché Roku en verificación externa.
 
 ## 5. Bitácora Reciente (máx. 8 entradas)
-- `[2026-12-18] [INIT]:` Tablero SDD inicializado con `M0`.
-- `[2026-12-18] [ENTREGA]:` Arquitecta entregó `AGENTS.md` e `INFO.md` alineados a la estructura real.
-- `[2026-12-18] [AUTH]:` Usuario autorizó borrar los cuatro `.git` internos de `01_*`.
-- `[2026-12-18] [DEC]:` Repo GitHub pasa a público: canal de descargas y actualizaciones.
-- `[2026-12-18] [MOVE]:` Tablero movido a la raíz, junto a `AGENTS.md` y `README.md`.
-- `[2026-12-18] [REPO]:` Repo público; commit `ef4d6b6`; ramas `dev/*` creadas.
-- `[2026-12-18] [FIX]:` Commit `85dacbd`: tablero de la raíz versionado y puntero retirado.
-- `[2026-12-18] [VER]:` Referencias limpias en `AGENTS.md` e `INFO.md`; tablero activo en la raíz.
+- `[2026-12-18] [VOC]:` Módulo = unidad de spec; fase = etapa de implementación.
+- `[2026-12-18] [DEC]:` Dueño eligió A en las tres dudas: M10, M11 y artículo 10.
+- `[2026-12-18] [ENM]:` Constitución art. 4 y 10 enmendados; M9–M12 con hallazgos cerrados.
+- `[2026-12-18] [ENTREGA]:` Mapa maestro entregado; AGENTS.md corregido a specs APROBADAS.
+- `[2026-12-18] [APROB]:` Mapa maestro aprobado por el dueño.
+- `[2026-12-18] [DELEG]:` Arquitecta genera 50 planes y tareas en tres líneas.
+- `[2026-12-18] [ENTREGA]:` 50 planes y 50 tareas verificadas en tres subcarpetas.
+- `[2026-12-18] [CIERRE]:` Planificación entregada; sin contacto con QA.
 
 ## 6. Historial de Unidades Cerradas
 | Unidad (`<id>`) | Inicio | Cierre | Resultado | Entregable final |

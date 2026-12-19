@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M1 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (dueño), Windows (cliente con disparo manual), Roku y Android (solo lectura de estado) |
 | Herencia | Reglas del MVP y del borrador `hub_v1_spec.md` tomadas como punto de partida |
 
@@ -66,6 +66,10 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
   los datos de usuario.
 - `CUANDO` cambia la identidad de la fuente (tipo+servidor+usuario en Xtream; URL/ruta en
   M3U), `EL SISTEMA` exige confirmación en el panel antes de sustituir el catálogo.
+- `CUANDO` se confirma el reemplazo, `EL SISTEMA` sustituye el catálogo y conserva dormidos
+  los datos de usuario del perfil atados al catálogo anterior (favoritos, "Ver después",
+  progreso, visto, historial, colecciones y etiquetas, y correcciones M3U), al estilo de
+  los retirados (RF-M2-07); reaplican si las entradas reaparecen en la fuente nueva.
 - `EL SISTEMA` guarda las credenciales del proveedor únicamente en el almacén seguro del hub;
   nunca las muestra en interfaz, registros, diagnóstico ni las envía a clientes.
 - `SI` una lista M3U declara guía (`url-tvg`), `ENTONCES EL SISTEMA` la adopta como fuente
@@ -92,9 +96,8 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
   mantiene sirviendo y reintenta una sola vez de forma automática.
 - `SI` el reintento falla, `ENTONCES EL SISTEMA` registra la causa en el panel y espera la
   siguiente ventana o un disparo manual.
-- `EL SISTEMA` no permite cancelar una sincronización en curso desde los clientes; el panel
-  muestra su avance. (Decisión: la sync corre en segundo plano y no interrumpe nada; no hay
-  botón de cancelar.)
+- `EL SISTEMA` no permite cancelar una sincronización en curso (ni desde clientes ni desde
+  el panel): corre hasta terminar y sus estados son simples; el panel muestra su avance.
 
 **Hecho cuando:**
 - Con datos de más de 6 h al abrir, el hub sincroniza; con menos, no.
@@ -106,13 +109,18 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
 
 - `EL SISTEMA` expone a todos los clientes: antigüedad del catálogo ("Actualizado hace X"),
   fecha de la última sincronización correcta, resultado del último intento y conteos por tipo.
-- `EL SISTEMA` notifica en el panel el estado de la cuenta del proveedor (activa, vencida o a
-  punto de vencer) cuando la fuente lo permite detectar.
+- `EL SISTEMA` notifica el estado de la cuenta del proveedor (activa, vencida o a punto de
+  vencer) en el panel y en el menú de perfil de los clientes, cuando la fuente lo permite
+  detectar; el aviso crítico no se desactiva. El estado permanece visible en el menú de
+  perfil también con la cuenta vencida.
 - `CUANDO` la cuenta está vencida, `EL SISTEMA` permite navegar con el catálogo vigente y
-  difiere el aviso al momento de reproducir.
+  difiere el aviso crítico que interrumpe al momento de reproducir (la navegación no se
+  bloquea).
 - `CUANDO` el proveedor rechaza una operación por límite de conexiones, `EL SISTEMA` registra
   el rechazo y lo expone al cliente con causa y alternativas (cerrar otro stream, esperar,
-  reintentar).
+  reintentar). El cliente detecta el rechazo de su propia reproducción (el stream no pasa
+  por el hub, art. 4 de la constitución) y lo reporta al hub, que lo registra y lo expone a
+  todos; el mecanismo de reporte se fija en M9/M10.
 - `EL SISTEMA` trata los avisos críticos de cuenta como no desactivables; los demás avisos se
   agrupan sin repetirse en bucle.
 
@@ -125,8 +133,13 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
 
 - `CUANDO` concluye una sincronización con cambios, `EL SISTEMA` detecta títulos y episodios
   nuevos y los publica como novedades compartidas.
-- `EL SISTEMA` no genera novedades en la primera sincronización.
-- `EL SISTEMA` conserva la novedad vigente hasta la siguiente sincronización con cambios.
+- `EL SISTEMA` no genera novedades en la primera sincronización de cada fuente: la inicial
+  del hub y la primera tras un reemplazo de identidad confirmado; dentro de una fuente
+  viva, cada sincronización con cambios sí genera novedades.
+- `EL SISTEMA` mantiene la fila de novedades en una ventana fija de 7 días desde su
+  detección, sin depender de que el usuario abra la app; al expirar, la fila desaparece.
+- `EL SISTEMA` acumula dentro de la ventana las novedades de varias sincronizaciones
+  consecutivas.
 - `CUANDO` un cliente pide novedades, `EL SISTEMA` entrega el conjunto ya filtrado por las
   restricciones del perfil solicitante.
 - `EL SISTEMA` no cuenta como novedad cambios de sinopsis, carátula o categoría.
@@ -214,7 +227,7 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
 | E-M1-03 | Credenciales incorrectas tras editar la fuente | Error específico en la prueba; el catálogo anterior se mantiene hasta conectar bien. |
 | E-M1-04 | La cuenta vence durante la sesión | La reproducción en curso termina; las siguientes explican el vencimiento. |
 | E-M1-05 | Catálogo entregado vacío por el proveedor | Se conserva el anterior y se registra la anomalía; no se interpreta como catálogo real vacío sin aviso. |
-| E-M1-06 | Identificadores duplicados del proveedor | Se conserva el primero y se registra; la navegación no se rompe. |
+| E-M1-06 | Identificadores duplicados del proveedor | Excepción estrecha: solo cuando la entrega repite el mismo identificador exacto (misma entrada dos veces) se conserva el primero y se registra; las entradas distintas (mismo título con otro identificador u otro año) siempre se muestran (RF-M2-02); la navegación no se rompe. |
 | E-M1-07 | Credenciales con caracteres especiales | La conexión y la reproducción funcionan; todo se codifica correctamente. |
 | E-M1-08 | Servidor sin protocolo o con barra final | Se normaliza y la prueba de conexión funciona. |
 | E-M1-09 | Dos "Actualizar ahora" casi simultáneos | Una sola ejecución; el segundo pedido se informa como ya en curso. |
@@ -224,6 +237,7 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
 | E-M1-13 | Rechazo por límite de conexiones durante la sync manual | Se registra, se informa y no afecta a los clientes ya servidos. |
 | E-M1-14 | El reloj del servidor está desviado | La cadencia de 6 h se calcula con el reloj interno y no depende del proveedor. |
 | E-M1-15 | Corrección de clasificación sobre un ítem que desaparece | La corrección queda dormida; si el ítem vuelve, reaplica. |
+| E-M1-16 | Caída o reinicio del hub a mitad de sincronización | La sync queda marcada como interrumpida; el hub conserva y sigue sirviendo el último catálogo válido y, al arrancar, reinicia la sincronización desde el principio (proceso idempotente); nunca sirve un catálogo parcial. |
 
 ---
 
@@ -240,11 +254,27 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿El administrador necesita cancelar una sync desde el panel
-   (propuesto: no cancelable, corre en segundo plano)?
-2. `[NECESITA ACLARACIÓN]` ¿El aviso de cuenta a punto de vencer aparece también en los
-   clientes (menú de perfil), o solo en el panel? (El MVP lo mostraba en el menú de perfil.)
-3. `[NECESITA ACLARACIÓN]` Límite de tamaño de lista M3U a fijar con la Arquitecta.
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Cancelación de sync**: sin cancelación en ninguna superficie; corre hasta terminar.
+2. **Aviso de cuenta**: en el panel y en el menú de perfil de los clientes.
+3. **Límite de tamaño de lista M3U**: se fija en la planificación técnica (Arquitecta); la
+   spec exige importación con progreso y aviso al exceder, sin corromper nada.
+4. **Enmienda por revisión de QA (2026-12-18)**: se precisó el aviso de cuenta vencida (el
+   estado sigue visible en el menú de perfil; el aviso que interrumpe se difiere a la
+   reproducción, RF-M1-03), se asignó la detección de rechazos por límite de conexiones al
+   cliente con reporte al hub (RF-M1-03; mecanismo en M9/M10) y se añadió el caso límite de
+   hub caído a mitad de sincronización (E-M1-16). Pendientes de decisión del dueño: el
+   destino de los datos personales tras un reemplazo de identidad y qué cuenta como
+   "primera sincronización" (RF-M1-01/RF-M1-04), y el alcance de E-M1-06 ante
+   identificadores duplicados.
+5. **Decisión del dueño (2026-12-18)**: al confirmar el reemplazo de la fuente por cambio
+   de identidad, los datos de usuario atados al catálogo anterior se conservan dormidos y
+   reaplican si las entradas reaparecen (RF-M1-01; patrón de RF-M2-07); "primera
+   sincronización" sin novedades es la primera de cada fuente, la inicial del hub y la
+   primera tras un reemplazo (RF-M1-04); y E-M1-06 queda como excepción estrecha al repetir
+   el mismo identificador exacto, mostrándose siempre las entradas distintas. Cierra los
+   pendientes del punto 4.
 
 ---
 
@@ -253,11 +283,11 @@ lugar (panel del hub) y clientes que nunca tocan credenciales.
 | Tema | Decisión |
 |---|---|
 | Fuente | Una sola; credenciales solo en el hub |
-| Ciclo | Automática cada 6 h + manual (panel y escritorio); sin cancelación desde clientes |
+| Ciclo | Automática cada 6 h + manual (panel y escritorio); sin cancelación en ninguna superficie |
 | Fallo | Retención del último catálogo válido; un reintento automático |
 | Campos avanzados | Agente de usuario, referente, timeout y límite de conexiones |
 | M3U archivo | Ruta referenciada; relocalización si falta; `url-tvg` automático, manual por encima |
 | Correcciones M3U | Solo en el panel; persisten y aplican a todos |
-| Novedades | Hub las detecta y comparte; filtradas por perfil al entregar; nada en la primera sync |
+| Novedades | Hub las detecta y comparte; ventana fija de 7 días acumulada; filtradas por perfil; nada en la primera sync de cada fuente |
 | Estado | Antigüedad visible en todos los clientes; cuenta del proveedor en el panel |
 | Disparo | Panel y escritorio; Roku/Android solo lectura |

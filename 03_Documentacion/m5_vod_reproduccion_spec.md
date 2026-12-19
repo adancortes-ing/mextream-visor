@@ -5,7 +5,7 @@
 | Producto | MeXtream Visor |
 | Documento | Especificación del módulo M5 |
 | Versión | 0.1 |
-| Estado | BORRADOR |
+| Estado | APROBADO |
 | Plataformas | Hub (resuelve URLs), Windows/Roku/Android (fichas y reproducción) |
 | Herencia | Reglas del MVP y del borrador `hub_v1_spec.md` |
 
@@ -42,8 +42,8 @@ volumen interno; móvil y TV con el del dispositivo).
   de forma fiable, para saber por dónde voy.
 - **HU-M5-03**: Como usuario, quiero que al terminar un episodio siga el siguiente solo, sin
   saltos dobles ni bucles raros.
-- **HU-M5-04**: Como usuario, quiero los controles esenciales del reproductor (velocidad,
-  audio, subtítulos, aspecto) en todas mis pantallas.
+- **HU-M5-04**: Como usuario, quiero los controles esenciales del reproductor (audio,
+  subtítulos, aspecto y saltos incrementales) en todas mis pantallas.
 
 ---
 
@@ -56,6 +56,12 @@ volumen interno; móvil y TV con el del dispositivo).
   omiten sin huecos.
 - `EL SISTEMA` ofrece en la ficha: Reproducir/Reanudar, "Me gusta", Favorito, "Ver después",
   Marcar visto y Similares (señalado en M7). Sin selector de versiones (catálogo plano, M2).
+- `EL SISTEMA` distingue "Me gusta" de Favorito: "Me gusta" es una **señal de gusto** para el
+  algoritmo de recomendaciones (peso 1,0 frente a 0,5 de los favoritos, herencia de la
+  v0.7), sin lista ni fila propia; Favorito es la playlist personal por perfil. "Me gusta"
+  nunca crea una playlist ni una fila en Mi espacio.
+- `EL SISTEMA` muestra en la ficha la fila de "Otras versiones" cuando existen duplicados
+  con título normalizado exacto (M2), como navegación a sus fichas.
 - `EL SISTEMA` (serie) muestra temporadas y episodios con miniatura, sinopsis, duración, nota
   y progreso; cambiar de temporada actualiza la lista de episodios.
 - `EL SISTEMA` (serie) permite reproducir por el episodio pendiente, marcar episodios o
@@ -81,7 +87,8 @@ volumen interno; móvil y TV con el del dispositivo).
   marcado manda sobre el orden por número de temporada/episodio.
 - `CUANDO` una película queda a medias, entra en "Continuar viendo" con su posición.
 - `CUANDO` el usuario quita un título de "Continuar viendo" desde su menú, `EL SISTEMA` borra
-  su progreso guardado y deja de ofrecerlo.
+  su progreso de reanudación (la posición guardada) y deja de ofrecerlo; no desmarca los
+  episodios ya vistos ni toca favoritos ni historial.
 - `EL SISTEMA` nunca ofrece en "Continuar viendo" un episodio ya marcado visto salvo que sea
   el más reciente a medias.
 
@@ -111,14 +118,22 @@ volumen interno; móvil y TV con el del dispositivo).
 
 - `EL SISTEMA` muestra controles superpuestos que se ocultan a los 3 segundos de inactividad
   y reaparecen al mover el mando, tocar o pulsar una tecla.
-- `EL SISTEMA` ofrece velocidad de 0,25× a 3× en VOD en **todas las plataformas** (Roku solo
-  si su motor lo soporta; si no, se omite el control sin error).
+- `EL SISTEMA` no ofrece control de velocidad de reproducción con sonido en ninguna
+  plataforma.
+- `EL SISTEMA` ofrece navegación por **saltos incrementales** al repetir (10 s → 30 s →
+  1 min → 5 min; el ciclo se reinicia al soltar), en las 3 plataformas: barra de progreso y
+  atajos de teclado en Windows, barra y saltos táctiles en Android, y saltos por mando en
+  Roku.
 - `EL SISTEMA` ofrece pista de audio y subtítulos incluidos de la emisión; sin subtítulos no
   aparece el control (sin error).
 - `EL SISTEMA` permite ajustar el estilo de subtítulos (tamaño, color, contorno, posición) en
   Windows y Android; en Roku se ajusta al estilo nativo de la plataforma.
-- `EL SISTEMA` ofrece relación de aspecto/zoom y pantalla completa en Windows; en Android y
-  Roku, los controles equivalentes de su plataforma.
+- `EL SISTEMA` ofrece control interno de relación de aspecto en **todas las plataformas**,
+  independiente del zoom del dispositivo, con el ciclo heredado (natural → forzar 16:9 →
+  4:3 → 2.35:1) para corregir contenido apaisado que el zoom nativo solo recorta; el zoom
+  nativo del dispositivo se suma al interno.
+- `EL SISTEMA` ofrece pantalla completa en Windows; en Android y Roku, los controles
+  equivalentes de su plataforma.
 - `EL SISTEMA` mantiene el volumen por naturaleza de plataforma: Windows guarda volumen
   interno además del del sistema; Android y Roku siguen el volumen del dispositivo, sin
   parámetro interno propio.
@@ -127,7 +142,8 @@ volumen interno; móvil y TV con el del dispositivo).
 
 **Hecho cuando:**
 - Cada control ejecuta su acción y refleja el estado actual en todas las plataformas.
-- Con velocidad aplicada, la posición y el progreso siguen siendo coherentes.
+- Sin control de velocidad en ninguna plataforma; con saltos incrementales aplicados, la
+  posición y el progreso siguen siendo coherentes.
 - Cambiar el buffer modifica el comportamiento observable y el modo por defecto resiste
   cortes breves.
 
@@ -154,7 +170,10 @@ volumen interno; móvil y TV con el del dispositivo).
 ### RF-M5-06 — Siguiente episodio automático (corrección del defecto heredado)
 
 - `CUANDO` termina un episodio, `EL SISTEMA` ofrece el salto al siguiente con una cuenta
-  atrás de 10 segundos visible y cancelable.
+  atrás visible y cancelable de 10 segundos por defecto, configurable en Ajustes (M8). El
+  ajuste es un interruptor único "salto al siguiente episodio": activado, aplica la cuenta
+  atrás; desactivado, no hay salto automático y, al terminar, el reproductor vuelve a la
+  ficha.
 - `EL SISTEMA` ejecuta un único salto por finalización: sin saltos dobles, sin bucles y sin
   reinicios del conteo por eventos espurios (fin de archivo, cambio de pista, buffering).
 - `CUANDO` no hay siguiente episodio, `EL SISTEMA` no muestra la cuenta atrás.
@@ -166,6 +185,7 @@ volumen interno; móvil y TV con el del dispositivo).
 - Terminar un episodio muestra una sola cuenta atrás que se cancela y no reaparece.
 - Llegar a cero inicia el siguiente episodio exactamente una vez.
 - El episodio anterior queda marcado visto con independencia de si el salto se acepta o no.
+- Con el interruptor desactivado, terminar un episodio vuelve a la ficha sin cuenta atrás.
 
 ---
 
@@ -176,7 +196,9 @@ volumen interno; móvil y TV con el del dispositivo).
 | Continuar viendo por serie gobernado por recencia de episodio, no por orden | **Aceptada** (corrige la brecha heredada) |
 | Marca de visto exacta por episodio | **Aceptada** |
 | Salto automático al siguiente episodio mantenido y arreglado (cuenta atrás única y cancelable) | **Aceptada** |
-| Velocidad 0,25×–3× en todas las plataformas | **Aceptada** (Roku condicionado a su soporte) |
+| Velocidad 0,25×–3× en todas las plataformas | **Descartada** en revisión: sin control de velocidad con sonido en ninguna; en su lugar, saltos incrementales |
+| Control interno de relación de aspecto en las 3 plataformas | **Aceptada** en revisión: corrige contenido apaisado más allá del zoom del dispositivo |
+| Cuenta atrás configurable (10 s por defecto) con interruptor único "salto al siguiente episodio" | **Aceptada** en revisión; precisada por decisión del dueño (2026-12-18) |
 | URLs resueltas por el hub; el cliente solo usa | **Aceptada** |
 | Volumen: interno en PC; del dispositivo en móvil/TV | **Aceptada** (cambio frente al MVP) |
 | Selector de versiones / calidad preseleccionada | **Descartado** (sin grupos, M2) |
@@ -212,11 +234,12 @@ volumen interno; móvil y TV con el del dispositivo).
 | E-M5-08 | Cuenta vencida del proveedor | Navegar sigue; reproducir explica el vencimiento. |
 | E-M5-09 | Sin red | La ficha y el catálogo cacheados se ven; reproducir avisa que requiere conexión. |
 | E-M5-10 | Cambio de perfil durante reproducción | Se detiene y se aplican los datos del nuevo perfil. |
-| E-M5-11 | Quitar de "Continuar viendo" | Se borra el progreso y deja de ofrecerse, sin tocar favoritos ni historial. |
+| E-M5-11 | Quitar de "Continuar viendo" | Se borra el progreso de reanudación (posición) y deja de ofrecerse; no se desmarcan episodios ya vistos; favoritos e historial intactos. |
 | E-M5-12 | Marcar visto manual de un episodio no reproducido | Queda visto; "Continuar viendo" salta al siguiente pendiente. |
-| E-M5-13 | Velocidad no soportada por la plataforma | El control se omite; el resto del reproductor intacto. |
+| E-M5-13 | Plataforma sin soporte para un salto incrementado | Se usa el salto simple que la plataforma permita; el control de velocidad no existe en ninguna. |
 | E-M5-14 | Sinopsis o título largos | Recorte visual con acceso al texto completo. |
 | E-M5-15 | Sin carátula ni fondo | Respaldo legible; sin huecos. |
+| E-M5-16 | El mismo perfil reproduce la misma entrada en dos dispositivos a la vez | Cada dispositivo guarda su progreso; manda el registro más reciente por hora de guardado y el progreso nunca retrocede (regla de M3/M10); la última sesión en guardar define la posición de reanudación. |
 
 ---
 
@@ -234,13 +257,28 @@ volumen interno; móvil y TV con el del dispositivo).
 
 ## 9. Dudas abiertas
 
-1. `[NECESITA ACLARACIÓN]` ¿La cuenta atrás del siguiente episodio puede desactivarse en
-   ajustes (salto directo configurado), o queda siempre con los 10 s cancelables?
-   (Propuesto: configurable, con 10 s por defecto.)
-2. `[NECESITA ACLARACIÓN]` ¿El tráiler merece un tratamiento especial en Android (abrir la
-   app de video del sistema) o queda solo en Windows? (Propuesto: solo Windows en v1.)
-3. `[NECESITA ACLARACIÓN]` Soporte real de velocidad en Roku: a validar en la app de
-   reconocimiento de la plataforma.
+Ninguna. Las dudas del borrador quedaron cerradas en la revisión:
+
+1. **Cuenta atrás**: configurable y desactivable en Ajustes; 10 s por defecto.
+2. **Tráiler**: solo en Windows (abre el navegador del sistema); en Roku y Android el botón
+   se omite.
+3. **"Velocidad"**: eliminado el control de velocidad en todas las plataformas; lo que se
+   mantiene y refuerza es la navegación por saltos incrementales (10 s → 5 min).
+4. **"Me gusta"**: aclarado como señal de gusto (no playlist, sin fila en Mi espacio),
+   corregido también en M0.
+5. **Enmienda por revisión de QA (2026-12-18)**: se corrigió el criterio de "velocidad
+   aplicada" por saltos incrementales (RF-M5-04), se precisó que quitar de "Continuar
+   viendo" borra la posición de reanudación sin desmarcar episodios vistos (RF-M5-02,
+   E-M5-11), se añadió el caso de dos dispositivos reproduciendo a la vez (E-M5-16) y se
+   retiró la fila "Saltos" duplicada del §10. Pendiente de decisión del dueño: el
+   significado exacto de "desactivable" en la cuenta atrás del siguiente episodio
+   (RF-M5-06 vs RF-M8-03).
+6. **Decisión del dueño (2026-12-18)**: un único interruptor "salto al siguiente episodio"
+   en Ajustes: activado aplica la cuenta atrás de 10 s (configurable); desactivado no hay
+   salto automático y el reproductor vuelve a la ficha (RF-M5-06, RF-M8-03). Cierra el
+   pendiente del punto 5.
+7. **Limpieza de reauditoría (2026-12-18)**: HU-M5-04 dejó de enumerar la velocidad como
+   control (no existe en ninguna plataforma, RF-M5-04).
 
 ---
 
@@ -249,10 +287,12 @@ volumen interno; móvil y TV con el del dispositivo).
 | Tema | Decisión |
 |---|---|
 | Continuar viendo | Tarjeta por serie; manda el episodio visto más recientemente; visto exacto por episodio |
-| Siguiente episodio | Salto automático con cuenta atrás de 10 s única y cancelable; defecto heredado corregido |
+| Siguiente episodio | Salto automático con cuenta atrás configurable (10 s por defecto); interruptor único en M8: desactivado, sin salto y vuelve a la ficha; defecto heredado corregido |
+| Saltos | Sin control de velocidad en ninguna plataforma; saltos incrementales 10 s → 5 min |
+| Aspecto | Control interno en las 3 plataformas (natural → 16:9 → 4:3 → 2.35:1) más el zoom del dispositivo |
+| Me gusta | Señal de gusto para recomendaciones (peso 1,0); sin playlist ni fila; Favorito sí es playlist |
 | Políticas | Reanudar >2 % y >2 min; visto al 90 %; guardado cada 5 s; heredadas exactas |
 | URLs | Resueltas por el hub; el cliente solo usa; consideración de seguridad anotada (cuenta en la URL) |
-| Velocidad | 0,25×–3× en todas (Roku según soporte de plataforma) |
 | Volumen | Interno en PC; del dispositivo en Android/Roku (sin valor interno) |
 | Controles | Superpuestos ocultos a 3 s; audio y subtítulos incluidos; estilo en Windows/Android |
 | Buffer | Bajo/medio/alto por dispositivo (5/20/60 s) |
