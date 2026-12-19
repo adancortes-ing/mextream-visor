@@ -4,7 +4,7 @@
 |---|---|
 | Documento | Mapa maestro de fases (paso 1 de planificación) |
 | Identificador activo | `M0` |
-| Estado | Para aprobación humana. No autoriza planes, tareas ni código |
+| Estado | Mapa aprobado por el dueño; HW-F00 añadida por corrección del servidor Ubuntu (pendiente aprobación humana de esa fase) |
 | Base | Constitución APROBADA (10 artículos; arts. 4 y 10 enmendados el 2026-12-18) y specs M0 a M12 APROBADAS, validadas por QA |
 | Vocabulario | Módulo = unidad de especificación (`M0` a `M12`). Fase = etapa de implementación que la Arquitecta agrupa en su plan y tareas; puede cubrir uno o varios módulos, o partes de ellos. Las versiones por plataforma avanzan por fases y este mapa maestro registra por fase los módulos y RF incluidos |
 
@@ -29,11 +29,12 @@ Roku y Android avanzan a ritmos distintos, pero mantienen la misma secuencia fun
 
 ## 3. Línea Principal: Hub + Windows
 
-Secuencia: cimientos y shell, fuente y sync, catálogo, perfiles y emparejamiento, navegación, reproducción, TV, búsqueda y descubrimiento, panel, caché y respaldo, remux, entrega.
+Secuencia: preparación del servidor Ubuntu (HW-F00), cimientos y shell, fuente y sync, catálogo, perfiles y emparejamiento, navegación, reproducción, TV, búsqueda y descubrimiento, panel, caché y respaldo, remux, entrega. El Hub corre en Ubuntu Server 24; Windows 11 es solo el cliente.
 
 | Fase | Alcance y RF que cubre | Resultado ejecutable al cierre | Pruebas manuales verificables |
 |---|---|---|---|
-| HW-F01 Cimientos | Núcleo sin UI (constitución art. 3), proyecto Hub con PostgreSQL y proyecto Windows WPF + MVVM vacíos. Identidad y formatos base: RF-M0-01, RF-M0-02 | Hub arranca y responde en la red local; Windows abre una ventana vacía en español y tema oscuro | Abrir Windows: ventana oscura sin textos en otro idioma. Desde otro equipo de la casa, comprobar que el Hub responde. Reiniciar ambos y repetir |
+| HW-F00 Servidor Ubuntu | Preparación del servidor Ubuntu Server 24 antes de cualquier app: sistema y NTP, usuario de servicio, carpetas, PostgreSQL solo en loopback (rol y base), UFW solo LAN, 5081 reservado, certificado HTTPS de la LAN y unidad systemd instalada pero deshabilitada. Sin RF de producto; habilita RF-M12-02, RF-M9-03 y RF-M10-01 | Servidor verificado sin Hub desplegado: PostgreSQL listo, firewall y certificado en su sitio, salud comprobada por SSH | `03-verify.sh` en verde; desde Windows 11 solo se ve SSH abierto en la LAN y el 5432 no es alcanzable; reiniciar el servidor y repetir la verificación |
+| HW-F01 Cimientos | Núcleo sin UI (constitución art. 3), proyecto Hub en Ubuntu Server 24 con PostgreSQL y proyecto cliente Windows 11 WPF + MVVM vacíos. Identidad y formatos base: RF-M0-01, RF-M0-02 | Hub arranca en Ubuntu como servicio systemd y responde en la red local; Windows abre una ventana vacía en español y tema oscuro | Abrir Windows 11: ventana oscura sin textos en otro idioma. Desde otro equipo de la casa, comprobar que el Hub Ubuntu responde. Reiniciar servidor y cliente y repetir |
 | HW-F02 Shell Windows y arranque | Las 5 pestañas, splash por etapas con datos locales de prueba, accesibilidad base: RF-M0-03, RF-M0-09, RF-M0-10, RF-M0-11 | Windows navegable por las 5 pestañas (Inicio, Películas, Series, TV en vivo, Espacio personal) con arranque completo antes de retirar el splash | Arrancar con catálogo local de prueba: el splash muestra etapas reales y el shell llega completo. Recorrer toda la app solo con teclado. Cambiar de pestaña durante una TV de prueba y confirmar que el audio se detiene |
 | HW-F03 Fuente y primera sync | Gestión de la fuente en el panel mínimo del Hub, ciclo de sincronización y estado visible: RF-M1-01, RF-M1-02, RF-M1-03. Puente: clientes Xtream/M3U, ciclo de sync y reglas de fuentes, sección 1 | El Hub guarda la fuente solo en el servidor, sincroniza contra el proveedor y Windows muestra el estado del catálogo | Configurar la fuente en el Hub. Lanzar la sync y ver el estado avanzar. Confirmar que Windows nunca pide credenciales del proveedor |
 | HW-F04 Fuentes M3U y novedades | Novedades tras sync con cambios, clasificación y correcciones de listas M3U, fuente M3U por archivo y comportamiento de clientes ante el Hub: RF-M1-04, RF-M1-05, RF-M1-06, RF-M1-07 | Segunda fuente por archivo operativo; las novedades de la última sync aparecen como dato disponible para Inicio | Añadir una fuente M3U por archivo y sincronizar. Comprobar la fila de novedades con la sync con cambios y su ausencia tras una sync sin cambios |
@@ -129,15 +130,16 @@ Cada RF de las 13 specs tiene una fase principal responsable. Las líneas Roku y
 | M6 Búsqueda | RF-M6-01 a RF-M6-04 en HW-F15; RF-M6-05 en R-F07 |
 | M7 Descubrimiento | RF-M7-01, RF-M7-03 y RF-M7-04 en HW-F16; RF-M7-02 y RF-M7-05 en HW-F17 (cliente en A-F09 y R-F08) |
 | M8 Ajustes y panel | RF-M8-01, RF-M8-02 y RF-M8-04 en HW-F18; RF-M8-03, RF-M8-05 y RF-M8-06 en HW-F19 |
-| M9 Seguridad | RF-M9-01 a RF-M9-04 en HW-F08 (cliente en A-F02 y R-F02) |
+| M9 Seguridad | RF-M9-03 (base de red local) en HW-F00; RF-M9-01 a RF-M9-04 en HW-F08 (cliente en A-F02 y R-F02) |
 | M10 Datos | RF-M10-02 y RF-M10-03 en HW-F20 (cliente en A-F10 y R-F09); RF-M10-01, RF-M10-04 y RF-M10-05 en HW-F21 |
 | M11 Remux | RF-M11-01, RF-M11-02 y RF-M11-04 en HW-F22; RF-M11-03, RF-M11-05 y RF-M11-06 en HW-F23 (consumo en A-F11 y R-F10) |
-| M12 Entrega | RF-M12-01 y RF-M12-02 en HW-F24 con su actualización en HW-F25; RF-M12-03 en R-F11; RF-M12-04 en A-F12; RF-M12-05 en HW-F25 con partes en R-F11 y A-F12; RF-M12-06 en HW-F24 con partes en R-F11 y A-F12 |
+| M12 Entrega | Base del servicio en Ubuntu 24 (RF-M12-02) preparada en HW-F00; RF-M12-01 y RF-M12-02 en HW-F24 con su actualización en HW-F25; RF-M12-03 en R-F11; RF-M12-04 en A-F12; RF-M12-05 en HW-F25 con partes en R-F11 y A-F12; RF-M12-06 en HW-F24 con partes en R-F11 y A-F12 |
 
 ## 8. Verificaciones externas ya asignadas (no bloquean este mapa)
 
 | Tema | Dónde se resuelve | Fase afectada |
 |---|---|---|
+| Datos concretos del servidor (IP/nombre en LAN, subred, usuario SSH, espacio en disco, servicios previos a respetar) | Los aporta el dueño al ejecutar la fase; el plan usa marcadores y no inventa valores | HW-F00 |
 | Modelo de transporte seguro Hub y cliente | La Arquitecta lo verifica en el plan de la fase | HW-F08, A-F02, R-F02 |
 | Persistencia de caché de Roku | App de reconocimiento en hardware real | R-F00 antes de R-F09 |
 | Identificadores de paquete Roku y Android | El plan técnico de la primera fase de cada plataforma (spec M12, pendiente de planificación técnica) | R-F01, A-F01 |
@@ -146,4 +148,4 @@ Cada RF de las 13 specs tiene una fase principal responsable. Las líneas Roku y
 
 ## 9. Siguiente paso tras la aprobación
 
-Con la aprobación humana de este mapa, la Arquitecta genera fase por fase, empezando por HW-F01: primero el `plan` con contratos de API y base de datos congelados y comandos exactos de su plataforma, después el `task` con tareas `[ ]` separadas entre Backend y Frontend y el checklist manual de cierre. QA audita las tareas antes de programar. Sin esa aprobación, no se genera ningún plan ni tarea.
+Con la aprobación humana de este mapa, la Arquitecta genera fase por fase, empezando por HW-F00 (servidor Ubuntu) y siguiendo por HW-F01 (cimientos Hub en Ubuntu + cliente Windows 11): primero el `plan` con contratos de API y base de datos congelados y comandos exactos de su plataforma, después el `task` con tareas `[ ]` separadas entre Backend y Frontend y el checklist manual de cierre. QA audita las tareas antes de programar.
